@@ -2,12 +2,11 @@
 
 Interactive one-page CV: reef data, field science, EN/ES toggle.
 
-## Live links
+## Live one-page
 
-- **Short hub (Instagram / QR):** https://palmerajoe.github.io  
-- **Full one-page:** https://palmerajoe.github.io/MarineScience_CV/
+**https://palmerajoe.github.io/MarineScience_CV/**
 
-Scan the QR in `CV/qr-MarineScience_CV.png` (also stamped on the Reefscapers PDF) → opens the short hub; tap **Portfolio** for the full site.
+QR in `CV/qr-MarineScience_CV.png` (and on the Reefscapers PDF) opens that URL directly.
 
 ## Repository
 
