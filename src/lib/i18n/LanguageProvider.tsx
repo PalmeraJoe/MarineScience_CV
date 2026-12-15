@@ -25,24 +25,30 @@ const STORAGE_KEY = "one-page-locale";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const [ready, setReady] = useState(false);
 
+  // Default is EN. Only restore a saved preference after mount, and never
+  // write localStorage until that read has finished (avoids clobbering).
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "en" || saved === "es") setLocaleState(saved);
+      else setLocaleState(DEFAULT_LOCALE);
     } catch {
-      /* ignore */
+      setLocaleState(DEFAULT_LOCALE);
     }
+    setReady(true);
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     document.documentElement.lang = locale;
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
     } catch {
       /* ignore */
     }
-  }, [locale]);
+  }, [locale, ready]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);

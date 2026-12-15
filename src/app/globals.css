@@ -223,11 +223,11 @@
     cursor: wait;
   }
 
-  /* Language axis flip — ES → right, EN → left */
+  /* Language axis flip — ES → right, EN → left (soft, continuous) */
   html.lang-flip-on {
     overflow: hidden;
-    perspective: 1400px;
-    perspective-origin: 50% 42%;
+    perspective: 1800px;
+    perspective-origin: 50% 40%;
   }
 
   html.lang-flip-on::before {
@@ -237,58 +237,58 @@
     z-index: 70;
     pointer-events: none;
     background: radial-gradient(
-      ellipse at 50% 40%,
-      rgba(52, 198, 244, 0.12),
-      transparent 55%
+      ellipse at 50% 38%,
+      rgba(52, 198, 244, 0.08),
+      transparent 58%
     );
     opacity: 0;
-    animation: lang-flip-veil 0.94s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: lang-flip-veil 0.88s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   html.lang-flip-on:has(.lang-flip--right)::before {
     background: radial-gradient(
-      ellipse at 50% 40%,
-      rgba(255, 176, 96, 0.14),
-      transparent 55%
+      ellipse at 50% 38%,
+      rgba(255, 176, 96, 0.1),
+      transparent 58%
     );
   }
 
   .lang-flip-stage {
-    transform-origin: 50% 42%;
+    transform-origin: 50% 40%;
     transform-style: preserve-3d;
     will-change: transform, opacity, filter;
     backface-visibility: hidden;
   }
 
   .lang-flip-stage.lang-flip-out.lang-flip--right {
-    animation: lang-flip-out-right 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: lang-flip-out-right 0.38s cubic-bezier(0.33, 1, 0.32, 1) forwards;
   }
 
   .lang-flip-stage.lang-flip-in.lang-flip--right {
-    animation: lang-flip-in-right 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: lang-flip-in-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .lang-flip-stage.lang-flip-out.lang-flip--left {
-    animation: lang-flip-out-left 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: lang-flip-out-left 0.38s cubic-bezier(0.33, 1, 0.32, 1) forwards;
   }
 
   .lang-flip-stage.lang-flip-in.lang-flip--left {
-    animation: lang-flip-in-left 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: lang-flip-in-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes lang-flip-out-right {
     to {
-      transform: rotateY(-92deg) scale(0.94) translateZ(-80px);
-      opacity: 0.25;
-      filter: brightness(0.65) saturate(0.85);
+      transform: rotateY(-42deg) scale(0.985) translateZ(-18px);
+      opacity: 0.55;
+      filter: brightness(0.9) saturate(0.95);
     }
   }
 
   @keyframes lang-flip-in-right {
     from {
-      transform: rotateY(92deg) scale(0.94) translateZ(-80px);
-      opacity: 0.25;
-      filter: brightness(0.65) saturate(0.85);
+      transform: rotateY(38deg) scale(0.985) translateZ(-18px);
+      opacity: 0.55;
+      filter: brightness(0.9) saturate(0.95);
     }
     to {
       transform: rotateY(0deg) scale(1) translateZ(0);
@@ -299,17 +299,17 @@
 
   @keyframes lang-flip-out-left {
     to {
-      transform: rotateY(92deg) scale(0.94) translateZ(-80px);
-      opacity: 0.25;
-      filter: brightness(0.65) saturate(0.85);
+      transform: rotateY(42deg) scale(0.985) translateZ(-18px);
+      opacity: 0.55;
+      filter: brightness(0.9) saturate(0.95);
     }
   }
 
   @keyframes lang-flip-in-left {
     from {
-      transform: rotateY(-92deg) scale(0.94) translateZ(-80px);
-      opacity: 0.25;
-      filter: brightness(0.65) saturate(0.85);
+      transform: rotateY(-38deg) scale(0.985) translateZ(-18px);
+      opacity: 0.55;
+      filter: brightness(0.9) saturate(0.95);
     }
     to {
       transform: rotateY(0deg) scale(1) translateZ(0);
@@ -323,8 +323,8 @@
     100% {
       opacity: 0;
     }
-    45% {
-      opacity: 1;
+    42% {
+      opacity: 0.7;
     }
   }
 

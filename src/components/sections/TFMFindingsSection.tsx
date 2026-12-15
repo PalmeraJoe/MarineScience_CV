@@ -205,7 +205,7 @@ export default function TFMFindingsSection() {
           over time — biological and environmental factors must be integrated
           into stock assessment under the EAF.&rdquo;
         </p>
-        <footer className="mt-3 text-sm text-slate-600">
+        <footer className="mt-3 text-sm text-slate-300">
           — Conclusions, MSc thesis Raúl Acuña Ruiz (2025)
         </footer>
       </motion.blockquote>

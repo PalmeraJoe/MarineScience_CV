@@ -9,8 +9,8 @@ type Props = {
   onComplete: () => void;
 };
 
-const OUT_MS = 420;
-const IN_MS = 520;
+const OUT_MS = 360;
+const IN_MS = 560;
 
 /**
  * Axis flip: ES turns right, EN turns left — matched to the ocean glass look.

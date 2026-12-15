@@ -12,7 +12,7 @@ const en = {
     hookTitle: "From bleaching data to living reefs",
     role: "Marine biologist · Reef data & field science",
     summary:
-      "Marine sciences (UVigo) and sustainable fisheries management (ULPGC), with a recently completed MSc in Data Science. I combine coral-bleaching analysis, Ocean Data Platform workflows, and daily operational work at a fish market with PADI Rescue Diver experience across Spain. Next: confirmed IMR placement in Dauin (May) — Divemaster + coral research assistant — aiming at reef restoration and guest education roles such as Reefscapers.",
+      "I move between lab, lonja and open water: marine sciences at UVigo, fisheries management at ULPGC, a freshly finished Data Science MSc, and coral-bleaching work grounded in Ocean Data Platform + QGIS. As a PADI Rescue Diver I am comfortable with guests in the sea. In May I join IMR Dauin as Divemaster and coral research assistant — building toward restoration, field monitoring and clear ocean storytelling.",
     badges: [
       "PADI Rescue Diver",
       "MSc Data Science · completed",
@@ -202,7 +202,7 @@ const es = {
     hookTitle: "De datos de blanqueo a arrecifes vivos",
     role: "Biólogo marino · Datos de arrecife y trabajo de campo",
     summary:
-      "Ciencias del mar (UVigo) y gestión sostenible de recursos pesqueros (ULPGC), con un máster en Data Science recién terminado. Combino análisis de blanqueo coralino, flujos Ocean Data Platform y trabajo diario en lonja con PADI Rescue Diver por toda España. Siguiente paso: plaza confirmada en IMR Dauin (mayo) — Divemaster + coral research assistant — orientado a restauración de arrecifes y equipos como Reefscapers.",
+      "Me muevo entre laboratorio, lonja y mar abierto: ciencias del mar en la UVigo, gestión pesquera en la ULPGC, un máster en Data Science recién terminado y trabajo de blanqueo coralino con Ocean Data Platform + QGIS. Como PADI Rescue Diver estoy cómodo con guests en el agua. En mayo me incorporo a IMR Dauin como Divemaster y coral research assistant — hacia restauración, monitorización de campo y storytelling oceánico claro.",
     badges: [
       "PADI Rescue Diver",
       "MSc Data Science · finalizado",
