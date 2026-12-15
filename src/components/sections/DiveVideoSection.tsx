@@ -8,7 +8,11 @@ import { useHydrated } from "@/lib/useHydrated";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 function isDirectVideo(url: string) {
-  return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url) || url.includes("/videos/");
+  return (
+    /\.(mp4|webm|ogg)(\?.*)?$/i.test(url) ||
+    url.includes("/videos/") ||
+    url.includes("media.githubusercontent.com")
+  );
 }
 
 export default function DiveVideoSection() {

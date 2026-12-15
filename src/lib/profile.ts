@@ -19,8 +19,13 @@ export const PROFILE = {
   cvPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/Raul_Acuna_CV.pdf`,
   tfm1PdfPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm-pesquerias.pdf`,
   tfm2MemoriaPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm2-memoria.pdf`,
-  /** Local MP4 in /public/videos (full quality copy). YouTube/Vimeo embed URLs also work. */
-  diveVideoUrl: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/videos/dive-spain.mp4`,
+  /**
+   * Dive clip. Locally: /public/videos. On GitHub Pages LFS pointers are not
+   * served as media, so production uses the GitHub LFS media CDN URL.
+   */
+  diveVideoUrl: process.env.NEXT_PUBLIC_BASE_PATH
+    ? "https://media.githubusercontent.com/media/PalmeraJoe/MarineScience_CV/main/public/videos/dive-spain.mp4"
+    : "/videos/dive-spain.mp4",
   socials: {
     linkedin: {
       label: "LinkedIn",
