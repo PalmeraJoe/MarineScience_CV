@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raúl Acuña Ruiz · Links</title>
+    <meta
+      name="description"
+      content="Portfolio, CV and social links — Raúl Acuña Ruiz"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Nunito+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Nunito Sans", system-ui, sans-serif;
+        color: #f8fafc;
+        background: #000;
+      }
+      .bg {
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(52, 198, 244, 0.18), transparent 55%),
+          radial-gradient(ellipse at 80% 80%, rgba(14, 116, 144, 0.2), transparent 50%),
+          linear-gradient(180deg, #021018 0%, #000 100%);
+        pointer-events: none;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 28rem;
+        margin: 0 auto;
+        padding: 4rem 1.25rem;
+        text-align: center;
+      }
+      .eyebrow {
+        margin: 0 0 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #38bdf8;
+      }
+      h1 {
+        margin: 0;
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: clamp(1.9rem, 6vw, 2.4rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        margin: 0.75rem 0 0;
+        font-size: 0.95rem;
+        color: #94a3b8;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 2.5rem;
+      }
+      a {
+        display: block;
+        width: 100%;
+        padding: 0.9rem 1.25rem;
+        border-radius: 999px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      a:hover {
+        transform: translateY(-1px);
+      }
+      a.primary {
+        background: #34c6f4;
+        color: #042f3a;
+      }
+      a.primary:hover {
+        background: #7dd3fc;
+      }
+      a.secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: #7dd3fc;
+        border: 1px solid rgba(52, 198, 244, 0.4);
+      }
+      a.secondary:hover {
+        border-color: #34c6f4;
+        background: rgba(52, 198, 244, 0.1);
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <main>
+      <p class="eyebrow">Marine biologist · Reef data &amp; field</p>
+      <h1>Raúl Acuña Ruiz</h1>
+      <p class="sub">One tap to the work — portfolio, CV and contacts.</p>
+      <nav aria-label="Profile links">
+        <a class="primary" href="/MarineScience_CV/">Portfolio</a>
+        <a
+          class="secondary"
+          href="/MarineScience_CV/documents/Raul_Acuna_CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >CV (PDF)</a
+        >
+        <a
+          class="secondary"
+          href="https://www.linkedin.com/in/raulruiz29"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn</a
+        >
+        <a
+          class="secondary"
+          href="https://github.com/PalmeraJoe"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        >
+        <a
+          class="secondary"
+          href="https://www.instagram.com/raulruiz29/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Instagram</a
+        >
+        <a class="secondary" href="mailto:acrzrl38@gmail.com">Contact</a>
+      </nav>
+    </main>
+  </body>
+</html>
