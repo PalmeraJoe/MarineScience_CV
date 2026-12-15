@@ -11,7 +11,7 @@ export default function SiteNav() {
     <nav className="pointer-events-none fixed top-0 z-50 w-full">
       <div className="page-axis pointer-events-auto pt-3">
         <div className="nav-bar flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
-          <span className="font-display text-sm font-semibold text-ocean-300">
+          <span className="nav-brand font-display text-sm font-semibold">
             {PROFILE.name}
           </span>
           <div className="flex items-center gap-3 md:gap-4">
@@ -28,8 +28,8 @@ export default function SiteNav() {
               <a href="#tfm-utility" className="nav-link">
                 {t.nav.utility}
               </a>
-              <a href="#tfm1" className="nav-link">
-                {t.nav.fisheries}
+              <a href="#metas" className="nav-link">
+                {t.nav.ahead}
               </a>
             </div>
             <LanguageToggle />

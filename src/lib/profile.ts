@@ -10,6 +10,7 @@ export const PROFILE = {
   summary:
     "Marine sciences (UVigo) and sustainable fisheries management (ULPGC), with a recently completed MSc in Data Science. I combine coral-bleaching analysis, Ocean Data Platform workflows, and daily operational work at a fish market with PADI Rescue Diver experience across Spain. Next: confirmed IMR placement in Dauin (May) — Divemaster + coral research assistant — aiming at reef restoration and guest education roles such as Reefscapers.",
   location: "Spain",
+  email: "acrzrl38@gmail.com",
   badges: [
     "PADI Rescue Diver",
     "MSc Data Science · completed",
@@ -18,8 +19,26 @@ export const PROFILE = {
   cvPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/Raul_Acuna_CV.pdf`,
   tfm1PdfPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm-pesquerias.pdf`,
   tfm2MemoriaPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm2-memoria.pdf`,
-  /** Placeholder — replace with YouTube/Vimeo embed URL when ready */
-  diveVideoUrl: null as string | null,
+  /** Local MP4 in /public/videos (full quality copy). YouTube/Vimeo embed URLs also work. */
+  diveVideoUrl: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/videos/dive-spain.mp4`,
+  socials: {
+    linkedin: {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/raulruiz29",
+      color: "#0A66C2",
+    },
+    github: {
+      label: "GitHub",
+      href: "https://github.com/PalmeraJoe",
+      color: "#E6EDF3",
+    },
+    /** Update the handle if your Instagram username differs */
+    instagram: {
+      label: "Instagram",
+      href: "https://www.instagram.com/raulruiz29/",
+      color: "#E4405F",
+    },
+  },
 } as const;
 
 export const SKILL_PILLARS = [

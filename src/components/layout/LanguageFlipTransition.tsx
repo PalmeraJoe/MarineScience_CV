@@ -13,7 +13,7 @@ const OUT_MS = 360;
 const IN_MS = 560;
 
 /**
- * Axis flip: ES turns right, EN turns left — matched to the ocean glass look.
+ * Axis flip on page copy only — never touches .ocean-bg / Aurelia medusas.
  */
 export default function LanguageFlipTransition({
   locale,
@@ -28,13 +28,16 @@ export default function LanguageFlipTransition({
       return;
     }
 
-    const root = document.documentElement;
     const stage =
-      (document.querySelector(".aquarium-sphere") as HTMLElement | null) ??
-      document.body;
-    const dir = locale === "es" ? "right" : "left";
+      (document.querySelector(".lang-flip-content") as HTMLElement | null) ??
+      (document.querySelector(".page-axis-stack") as HTMLElement | null);
+    if (!stage) {
+      onSwap();
+      onComplete();
+      return;
+    }
 
-    root.classList.add("lang-flip-on");
+    const dir = locale === "es" ? "right" : "left";
     stage.classList.add("lang-flip-stage", `lang-flip--${dir}`, "lang-flip-out");
 
     const swapId = window.setTimeout(() => {
@@ -51,7 +54,6 @@ export default function LanguageFlipTransition({
         "lang-flip-out",
         "lang-flip-in"
       );
-      root.classList.remove("lang-flip-on");
       onComplete();
     }, OUT_MS + IN_MS);
 
@@ -65,7 +67,6 @@ export default function LanguageFlipTransition({
         "lang-flip-out",
         "lang-flip-in"
       );
-      root.classList.remove("lang-flip-on");
     };
   }, [locale, onComplete, onSwap]);
 

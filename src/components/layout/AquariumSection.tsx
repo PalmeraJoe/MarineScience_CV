@@ -23,19 +23,12 @@ export default function AquariumSection({
   return (
     <div ref={ref} className={`section-reveal-wrapper ${className}`}>
       <motion.div
-        initial={
-          hydrated
-            ? {
-                opacity: 0,
-                y: flat ? 8 : 12,
-                scale: 1,
-              }
-            : false
-        }
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        initial={hydrated ? { opacity: 0 } : false}
+        whileInView={{ opacity: 1 }}
         viewport={scrollViewport}
         transition={sectionFlowTransition}
         className="origin-center"
+        /* opacity-only: CSS transforms on ancestors break WebGL chart canvases */
       >
         {children}
       </motion.div>

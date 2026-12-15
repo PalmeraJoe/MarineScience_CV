@@ -35,13 +35,17 @@ export class Medusa {
         this.bridge = bridge;
         this.medusaId = this.bridge.registerMedusa(this);
 
-        this.spiralPhase = (this.medusaId / 10) * Math.PI * 2 + Math.random() * 0.4;
-        this.spiralRadius = 6.15 + (this.medusaId % 4) * 0.9 + Math.random() * 0.45;
-        this.spiralSpeed = 0.08 + (this.medusaId % 5) * 0.014;
-        const y0 = ((this.medusaId / 10) - 0.45) * 36 + (Math.random() - 0.5) * 2.4;
+        // Spread around the hero camera (z≈16.5 looking at origin) so bells
+        // read clearly in the first viewport — not clustered far below.
+        this.spiralPhase = (this.medusaId / 6) * Math.PI * 2 + Math.random() * 0.35;
+        this.spiralRadius = 6.4 + (this.medusaId % 3) * 0.95 + Math.random() * 0.4;
+        this.spiralSpeed = 0.09 + (this.medusaId % 5) * 0.016;
+        this.homeY = ((this.medusaId / 5) - 0.35) * 9 + (Math.random() - 0.5) * 1.4;
+        this.bobAmp = 1.1 + (this.medusaId % 3) * 0.35;
+        this.bobSpeed = 0.11 + (this.medusaId % 4) * 0.02;
         this.transformationObject.position.set(
             Math.cos(this.spiralPhase) * this.spiralRadius,
-            y0,
+            this.homeY,
             Math.sin(this.spiralPhase) * this.spiralRadius
         );
 
@@ -74,12 +78,11 @@ export class Medusa {
         const pulse = 1.0 + Math.sin(this.phase + 4.4) * 0.22 + this.charge * 0.35;
         this.spiralPhase += delta * this.spiralSpeed * pulse;
 
-        const rise = (0.38 + Math.sin(this.phase + 4.4) * 0.12) * delta * (1 + this.charge * 0.3);
-        let y = this.transformationObject.position.y + rise;
-        if (y > 20) {
-            y = -24;
-            this.needsPositionUpdate = true;
-        }
+        // Continuous orbit + soft bob — no hard teleport (that caused pop-outs)
+        const y =
+            this.homeY +
+            Math.sin(this.time * this.bobSpeed + this.noiseSeed) * this.bobAmp +
+            Math.sin(this.phase + 4.4) * 0.25;
 
         this.transformationObject.position.set(
             Math.cos(this.spiralPhase) * this.spiralRadius,

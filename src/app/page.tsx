@@ -37,7 +37,7 @@ export default function HomePage() {
       <main className="aquarium-sphere relative min-h-screen overflow-x-hidden">
         <SiteNav />
 
-        <div className="page-axis page-axis-stack">
+        <div className="page-axis page-axis-stack lang-flip-content">
           <ProfessionalHeroSection />
 
           <AquariumSection>

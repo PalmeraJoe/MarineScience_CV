@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Mail } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
 import { fadeUpVariants } from "@/lib/motion";
 import { useHydrated } from "@/lib/useHydrated";
@@ -83,20 +83,15 @@ export default function ProfessionalHeroSection() {
           variants={fadeUpVariants}
           transition={{ delay: 0.62 }}
         >
-          <a href="#tfm2" className="btn-imr min-w-[10rem]">
-            {t.hero.ctaBleaching}
-          </a>
           <a href="#in-the-water" className="btn-imr-outline min-w-[10rem]">
             {t.hero.ctaDive}
           </a>
           <a
-            href={PROFILE.cvPath}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`mailto:${PROFILE.email}`}
             className="btn-medusa min-w-[10rem]"
           >
-            {t.hero.ctaCv}
-            <Download className="h-4 w-4" />
+            {t.hero.ctaContact}
+            <Mail className="h-4 w-4" />
           </a>
         </motion.div>
       </div>

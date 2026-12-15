@@ -19,7 +19,10 @@ export default function BalizaDemoSection() {
   const hydrated = useHydrated();
   const { t } = useLanguage();
   const [step, setStep] = useState<Step>("alert");
-  const [choice, setChoice] = useState<string | null>(null);
+  const [choiceId, setChoiceId] = useState<string | null>(null);
+
+  const chosen =
+    t.utility.options.find((o) => o.id === choiceId) ?? t.utility.options[0];
 
   return (
     <section id="tfm-utility" className="section-container">
@@ -68,17 +71,13 @@ export default function BalizaDemoSection() {
                 <div className="mb-3 flex items-center gap-2 text-amber-300">
                   <AlertTriangle className="h-5 w-5" />
                   <span className="text-xs font-semibold uppercase tracking-wider">
-                    Candidate alert · Moderate bleaching risk
+                    {t.utility.alertBadge}
                   </span>
                 </div>
                 <h3 className="font-display text-xl font-semibold text-white">
-                  Spot · North lagoon frame cluster
+                  {t.utility.alertTitle}
                 </h3>
-                <p className="mt-2 text-sm text-slate-300">
-                  DHW rising · model severity band Moderate · CRW watch level
-                  elevated. Rule version v3.2 triggered on indicator package
-                  “thermal_stress_7d”.
-                </p>
+                <p className="mt-2 text-sm text-slate-300">{t.utility.alertBody}</p>
                 <button
                   type="button"
                   onClick={() => setStep("evidence")}
@@ -90,13 +89,14 @@ export default function BalizaDemoSection() {
               <div className="rounded-xl border border-white/10 bg-black/30 p-5">
                 <div className="mb-3 flex items-center gap-2 text-ocean-300">
                   <MapPin className="h-4 w-4" />
-                  <span className="text-xs uppercase tracking-wider">Scope</span>
+                  <span className="text-xs uppercase tracking-wider">
+                    {t.utility.scope}
+                  </span>
                 </div>
                 <ul className="space-y-2 text-sm text-slate-400">
-                  <li>· Site network: resort house reef</li>
-                  <li>· Uncertainty: medium (local calibration pending)</li>
-                  <li>· Epistemic label: rule-supported, model-assisted</li>
-                  <li>· Human review required before action</li>
+                  {t.utility.scopeItems.map((item) => (
+                    <li key={item}>· {item}</li>
+                  ))}
                 </ul>
               </div>
             </motion.div>
@@ -113,15 +113,11 @@ export default function BalizaDemoSection() {
               <div className="flex items-center gap-2 text-ocean-300">
                 <Eye className="h-5 w-5" />
                 <h3 className="font-display text-lg font-semibold text-white">
-                  Evidence package
+                  {t.utility.evidenceTitle}
                 </h3>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
-                {[
-                  { t: "Observation", d: "SST anomaly +0.9 °C · last 7 days" },
-                  { t: "Indicator", d: "DHW 4.2 · CRW Alert Level 1" },
-                  { t: "Model note", d: "P(severe) 0.31 · SHAP: DHW, SST, depth" },
-                ].map((item) => (
+                {t.utility.evidenceCards.map((item) => (
                   <div
                     key={item.t}
                     className="rounded-xl border border-white/10 bg-black/25 p-4"
@@ -154,36 +150,20 @@ export default function BalizaDemoSection() {
               <div className="flex items-center gap-2 text-ocean-300">
                 <Shield className="h-5 w-5" />
                 <h3 className="font-display text-lg font-semibold text-white">
-                  Action options (human decides)
+                  {t.utility.optionsTitle}
                 </h3>
               </div>
               <div className="grid gap-3 md:grid-cols-3">
-                {[
-                  {
-                    id: "inspect",
-                    title: "Prioritise inspection",
-                    text: "Schedule snorkel/dive check of frames this week.",
-                  },
-                  {
-                    id: "monitor",
-                    title: "Increase photo monitoring",
-                    text: "Daily photos + note guest briefings if stress persists.",
-                  },
-                  {
-                    id: "hold",
-                    title: "Hold · watch only",
-                    text: "Keep thermal watch; no field surge unless DHW rises.",
-                  },
-                ].map((opt) => (
+                {t.utility.options.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => {
-                      setChoice(opt.title);
+                      setChoiceId(opt.id);
                       setStep("decided");
                     }}
                     className={`rounded-xl border p-4 text-left transition ${
-                      choice === opt.title
+                      choiceId === opt.id
                         ? "border-ocean-400 bg-ocean-500/20"
                         : "border-white/10 bg-black/25 hover:border-ocean-400/40"
                     }`}
@@ -213,7 +193,7 @@ export default function BalizaDemoSection() {
                 </span>
               </div>
               <p className="font-display text-xl font-semibold text-white">
-                {choice ?? "Prioritise inspection"}
+                {chosen.title}
               </p>
               <p className="mt-2 max-w-2xl text-sm text-slate-300">
                 {t.utility.decidedBody}
@@ -221,7 +201,7 @@ export default function BalizaDemoSection() {
               <button
                 type="button"
                 onClick={() => {
-                  setChoice(null);
+                  setChoiceId(null);
                   setStep("alert");
                 }}
                 className="btn-imr-outline mt-5"

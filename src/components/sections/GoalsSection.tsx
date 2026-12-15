@@ -35,18 +35,7 @@ export default function GoalsSection() {
           {t.goals.label}
         </p>
         <h2 className="section-title">{t.goals.title}</h2>
-        <p className="section-subtitle mx-auto">
-          {t.goals.subtitleBefore}
-          <a
-            href="https://reefscapers.com/careers/"
-            className="text-ocean-400 hover:underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Reefscapers
-          </a>
-          {t.goals.subtitleAfter}
-        </p>
+        <p className="section-subtitle mx-auto">{t.goals.subtitle}</p>
       </motion.div>
 
       <motion.div

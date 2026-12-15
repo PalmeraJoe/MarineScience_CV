@@ -7,6 +7,10 @@ import { fadeUpVariants, scrollViewport } from "@/lib/motion";
 import { useHydrated } from "@/lib/useHydrated";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
+function isDirectVideo(url: string) {
+  return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url) || url.includes("/videos/");
+}
+
 export default function DiveVideoSection() {
   const hydrated = useHydrated();
   const { t } = useLanguage();
@@ -36,14 +40,25 @@ export default function DiveVideoSection() {
         className="glass-panel overflow-hidden !p-0"
       >
         {videoUrl ? (
-          <div className="aspect-video w-full">
-            <iframe
-              title={t.dive.title}
-              src={videoUrl}
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+          <div className="aspect-video w-full bg-black">
+            {isDirectVideo(videoUrl) ? (
+              <video
+                className="h-full w-full object-contain"
+                controls
+                playsInline
+                preload="metadata"
+              >
+                <source src={videoUrl} type="video/mp4" />
+              </video>
+            ) : (
+              <iframe
+                title={t.dive.title}
+                src={videoUrl}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )}
           </div>
         ) : (
           <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-ocean-950 via-[#041422] to-black px-6 text-center">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import TFMResearchClient from "./TFMResearchClient";
 import type { TFMDataPoint } from "@/lib/tfm/types";
 
@@ -14,7 +14,11 @@ function ChartSkeleton({ message }: { message?: string }) {
 }
 
 async function fetchTFMData(signal: AbortSignal): Promise<TFMDataPoint[]> {
-  const response = await fetch("/api/tfm-data", { signal, cache: "no-store" });
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const response = await fetch(`${base}/api/tfm-data`, {
+    signal,
+    cache: "no-store",
+  });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json() as Promise<TFMDataPoint[]>;
 }
@@ -23,29 +27,11 @@ export default function TFMResearchSection() {
   const [data, setData] = useState<TFMDataPoint[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = hostRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "240px", threshold: 0.01 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!shouldLoad) return;
     const controller = new AbortController();
     let cancelled = false;
+    let retryTimer = 0;
 
     fetchTFMData(controller.signal)
       .then((json) => {
@@ -54,7 +40,7 @@ export default function TFMResearchSection() {
       .catch((e) => {
         if (cancelled || controller.signal.aborted) return;
         if (attempt < 2) {
-          window.setTimeout(() => setAttempt((n) => n + 1), 1200);
+          retryTimer = window.setTimeout(() => setAttempt((n) => n + 1), 1200);
           return;
         }
         setError(e instanceof Error ? e.message : "Load failed");
@@ -63,8 +49,9 @@ export default function TFMResearchSection() {
     return () => {
       cancelled = true;
       controller.abort();
+      window.clearTimeout(retryTimer);
     };
-  }, [attempt, shouldLoad]);
+  }, [attempt]);
 
   if (error) {
     return (
@@ -98,10 +85,8 @@ export default function TFMResearchSection() {
       : null;
 
   return (
-    <div id="tfm-research" ref={hostRef}>
-      {!shouldLoad ? (
-        <div className="chart-container-immersive" aria-hidden />
-      ) : !data ? (
+    <div id="tfm-research">
+      {!data ? (
         <ChartSkeleton
           message={
             attempt > 0 ? "Retrying 3D chart data…" : "Loading 3D chart data…"

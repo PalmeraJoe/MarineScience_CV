@@ -120,15 +120,18 @@ export class MedusaOralArms {
       const arm = [];
       const springStrength = 0.005;
 
+      // Hang under the bell (local -Y). Pin a short stalk and skip the short
+      // rest-length "bunch" springs that curled the frills back up into the dome.
       const azimuth = i / armsNum * Math.PI * 2;
-      const offset = new THREE.Vector3(0, 0.05, 0);
+      const offset = new THREE.Vector3(0, -0.15, 0);
       for (let y = 0; y < armsLength; y++) {
         const armRow = [];
+        const pinned = y <= 2;
         for (let x = 0; x < armsWidth; x++) {
           offset.x = (Math.random() - 0.5) * 0.1;
           const zenith = 0.2 + (x / (armsWidth - 1) - 0.5) * 2 * (0.05 + (1.0 - y / armsLength) * 0.1);
-          const vertex = physics.addVertex(new THREE.Vector3(), y === 0);
-          bridge.registerVertex(medusaId, vertex, zenith, azimuth, true, offset.clone(), 0, y === 0);
+          const vertex = physics.addVertex(new THREE.Vector3(), pinned);
+          bridge.registerVertex(medusaId, vertex, zenith, azimuth, true, offset.clone(), 0, pinned);
           armRow.push(vertex);
         }
         offset.y -= 0.1 * (1.0 + Math.random() * 0.5);
@@ -152,12 +155,6 @@ export class MedusaOralArms {
           if (y > 1) {
             const v2 = arm[y - 2][x];
             physics.addSpring(v0, v2, springStrength, 1);
-          }
-
-          if (y > 5 && (y - 3) % 5 === 0) {
-            const v2 = arm[y - 5][x];
-            const lengthFactor = 0.3 + Math.random() * 0.2;
-            physics.addSpring(v0, v2, springStrength * 0.2, lengthFactor);
           }
         }
       }

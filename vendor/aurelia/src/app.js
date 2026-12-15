@@ -83,12 +83,10 @@ class App {
 
     this.bridge = new MedusaVerletBridge(this.physics);
 
+    // Keep a full flock even in narrow preview panes — the old "3 on mobile"
+    // path left medusas mostly below the camera frustum.
     const saveData = Boolean(navigator.connection?.saveData);
-    const lowPower =
-      saveData ||
-      width < 900 ||
-      (navigator.hardwareConcurrency || 8) <= 4;
-    const count = width < 768 ? 3 : lowPower ? 5 : 6;
+    const count = saveData ? 4 : 6;
     for (let i = 0; i < count; i++) {
       const medusa = new Medusa(this.renderer, this.physics, this.bridge);
       this.scene.add(medusa.object);
@@ -146,8 +144,8 @@ class App {
     this.bloomPass = bloomPass;
 
     this.bloomPass.threshold.value = 0.001;
-    this.bloomPass.strength.value = 0.4;
-    this.bloomPass.radius.value = 0.8;
+    this.bloomPass.strength.value = 0.55;
+    this.bloomPass.radius.value = 0.9;
 
     this.raycaster = new THREE.Raycaster();
     this._onMouseMove = (event) => {this.onMouseMove(event);};
@@ -171,13 +169,15 @@ class App {
   }
 
   updateCamera(delta) {
-    const desiredY = -this.scroll * 8.2;
-    const desiredX = this.pointerNdc.x * 0.22;
-    const desiredZ = 16.5 - this.scroll * 0.6;
-    this.camera.position.x += (desiredX - this.camera.position.x) * Math.min(1, delta * 2.2);
-    this.camera.position.y += (desiredY - this.camera.position.y) * Math.min(1, delta * 2.0);
-    this.camera.position.z += (desiredZ - this.camera.position.z) * Math.min(1, delta * 1.6);
-    this.lookTarget.set(this.pointerNdc.x * 0.08, desiredY * 0.12, 0);
+    // Gentler parallax so medusas don't clip out of view on fast scroll
+    const desiredY = -this.scroll * 4.2;
+    const desiredX = this.pointerNdc.x * 0.18;
+    const desiredZ = 16.5 - this.scroll * 0.35;
+    const ease = Math.min(1, delta * 1.4);
+    this.camera.position.x += (desiredX - this.camera.position.x) * ease;
+    this.camera.position.y += (desiredY - this.camera.position.y) * ease;
+    this.camera.position.z += (desiredZ - this.camera.position.z) * ease;
+    this.lookTarget.set(this.pointerNdc.x * 0.06, desiredY * 0.1, 0);
     this.camera.lookAt(this.lookTarget);
   }
 

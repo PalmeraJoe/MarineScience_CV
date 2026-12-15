@@ -13,12 +13,22 @@ const AureliaWebGLFallback = dynamic(
   { ssr: false }
 );
 
+/**
+ * Prefer the real Aurelia WebGPU medusas (original look).
+ * Fall back to the R3F approximation only when WebGPU cannot run.
+ */
 export default function AureliaCanvas() {
-  const [mode, setMode] = useState<"native" | "fallback" | "off">("off");
+  const [mode, setMode] = useState<"native" | "fallback" | "off">("native");
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setMode(reduce ? "off" : "native");
+    if (reduce) {
+      setMode("off");
+      return;
+    }
+    if (!("gpu" in navigator)) {
+      setMode("fallback");
+    }
   }, []);
 
   const onUnavailable = useCallback(() => {

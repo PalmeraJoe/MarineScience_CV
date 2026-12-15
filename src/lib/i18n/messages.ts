@@ -3,10 +3,10 @@ import type { Locale } from "./types";
 const en = {
   nav: {
     path: "Path",
-    dive: "Dive",
+    dive: "Dive video",
     bleaching: "Bleaching severity",
     utility: "TFM utility",
-    fisheries: "Fisheries thesis",
+    ahead: "Ahead",
   },
   hero: {
     hookTitle: "From bleaching data to living reefs",
@@ -19,14 +19,14 @@ const en = {
       "IMR Dauin · accepted May",
     ],
     ctaBleaching: "Bleaching severity",
-    ctaDive: "In the water",
-    ctaCv: "CV (PDF)",
+    ctaDive: "Dive video",
+    ctaContact: "Contact me",
   },
   trajectory: {
     label: "Path",
     title: "Education & experience",
     subtitle:
-      "Lonja (current), ODP Academy + QGIS, IEO-CSIC, completed Data Science MSc, and confirmed IMR Dauin (May) — Divemaster + coral research assistant.",
+      "Lonja (current), ODP Academy + QGIS, IEO-CSIC, completed Data Science MSc, and PADI Rescue Diver.",
     items: {
       lonja: {
         title: "Marine biologist & technical assistant",
@@ -83,7 +83,7 @@ const en = {
         items: [
           "Coral bleaching severity classification (NOAA CRW / DHW)",
           "PADI Rescue Diver · snorkel & dive sites across Spain",
-          "IMR Dauin (May) — Divemaster + coral research assistant",
+          "Comfortable with companions in the water — Rescue Diver ease",
         ],
       },
       {
@@ -105,10 +105,10 @@ const en = {
     ],
   },
   dive: {
-    label: "In the water",
+    label: "Dive video",
     title: "Snorkel & diving across Spain",
     subtitle:
-      "PADI Rescue Diver. A short video about ocean time around Spain — comfort in the water, guest-ready energy, and why I want reef work.",
+      "Here’s a little piece of my heart — and how I am in the water.",
     comingSoon: "Video slot · coming soon",
     comingBody:
       "Short talk on snorkel and dive outings across Spain — comfort in the water, sites that shaped me, and why I want reef work with guests.",
@@ -150,27 +150,62 @@ const en = {
     decided: "Decision recorded",
     decidedBody:
       "Snapshot locked: alert + evidence refs + rule/indicator versions + actor + timestamp. This is the TFM utility idea — support restoration teams without black-box automation.",
+    alertBadge: "Candidate alert · Moderate bleaching risk",
+    alertTitle: "Spot · North lagoon frame cluster",
+    alertBody:
+      "DHW rising · model severity band Moderate · CRW watch level elevated. Rule version v3.2 triggered on indicator package “thermal_stress_7d”.",
+    scope: "Scope",
+    scopeItems: [
+      "Site network: resort house reef",
+      "Uncertainty: medium (local calibration pending)",
+      "Epistemic label: rule-supported, model-assisted",
+      "Human review required before action",
+    ],
+    evidenceTitle: "Evidence package",
+    evidenceCards: [
+      { t: "Observation", d: "SST anomaly +0.9 °C · last 7 days" },
+      { t: "Indicator", d: "DHW 4.2 · CRW Alert Level 1" },
+      { t: "Model note", d: "P(severe) 0.31 · SHAP: DHW, SST, depth" },
+    ],
+    optionsTitle: "Action options (human decides)",
+    options: [
+      {
+        id: "inspect",
+        title: "Prioritise inspection",
+        text: "Schedule snorkel/dive check of frames this week.",
+      },
+      {
+        id: "monitor",
+        title: "Increase photo monitoring",
+        text: "Daily photos + briefings if stress persists.",
+      },
+      {
+        id: "hold",
+        title: "Hold · watch only",
+        text: "Keep thermal watch; no field surge unless DHW rises.",
+      },
+    ],
   },
   goals: {
-    label: "Reefscapers · IMR pathway",
+    label: "Path ahead",
     title: "Where this is headed",
-    subtitleBefore: "Coral restoration field craft, guest ocean education, and evidence-based monitoring — via confirmed IMR Dauin training and roles like ",
-    subtitleAfter: ".",
+    subtitle:
+      "I want to dedicate my work to caring for the planet. Coral reefs are living engines of the ocean — I know how much they matter, and I want to help keep them alive.",
     cards: [
       {
         title: "Coral restoration field work",
         description:
-          "Support fragment collection, transplanting, frame maintenance and photo monitoring — the daily craft of reefscaping teams.",
+          "Support fragment collection, transplanting, frame maintenance and photo monitoring — the daily craft of keeping reefs alive.",
       },
       {
-        title: "Guest education & ocean time",
+        title: "Ocean education & time in the water",
         description:
-          "Guided snorkels, marine-life talks and clear storytelling — turning science into memorable resort experiences.",
+          "Guided snorkels, marine-life talks and clear storytelling — turning science into care for the sea.",
       },
       {
         title: "From data to decisions",
         description:
-          "Reports, evidence packages and decision-support flows from the TFM so monitoring feeds real human choices on the reef.",
+          "Reports, evidence packages and decision-support flows from the TFM so monitoring feeds real choices on the reef.",
       },
     ],
   },
@@ -180,8 +215,7 @@ const en = {
   },
   footer: {
     line1: "Marine biologist · Rescue Diver · 2026",
-    line2: "Classifying coral bleaching severity · TFM utility · IMR Dauin (May) · ",
-    cv: "CV PDF",
+    socialAria: "Social profiles",
   },
   lang: {
     en: "EN",
@@ -193,13 +227,13 @@ const en = {
 const es = {
   nav: {
     path: "Trayectoria",
-    dive: "Buceo",
+    dive: "Video buceo",
     bleaching: "Severidad blanqueo",
     utility: "Utilidad TFM",
-    fisheries: "TFM pesquerías",
+    ahead: "Rumbo",
   },
   hero: {
-    hookTitle: "De datos de blanqueo a arrecifes vivos",
+    hookTitle: "De datos de blanqueamiento a arrecifes vivos",
     role: "Biólogo marino · Datos de arrecife y trabajo de campo",
     summary:
       "Me muevo entre laboratorio, lonja y mar abierto: ciencias del mar en la UVigo, gestión pesquera en la ULPGC, un máster en Data Science recién terminado y trabajo de blanqueo coralino con Ocean Data Platform + QGIS. Como PADI Rescue Diver estoy cómodo con guests en el agua. En mayo me incorporo a IMR Dauin como Divemaster y coral research assistant — hacia restauración, monitorización de campo y storytelling oceánico claro.",
@@ -209,14 +243,14 @@ const es = {
       "IMR Dauin · aceptado mayo",
     ],
     ctaBleaching: "Severidad blanqueo",
-    ctaDive: "En el agua",
-    ctaCv: "CV (PDF)",
+    ctaDive: "Video buceando",
+    ctaContact: "Contacta conmigo",
   },
   trajectory: {
     label: "Trayectoria",
     title: "Formación y experiencia",
     subtitle:
-      "Lonja (actual), ODP Academy + QGIS, IEO-CSIC, máster Data Science finalizado e IMR Dauin confirmado (mayo) — Divemaster + coral research assistant.",
+      "Lonja (actual), ODP Academy + QGIS, IEO-CSIC, máster Data Science finalizado y PADI Rescue Diver.",
     items: {
       lonja: {
         title: "Biólogo marino y asistente técnico",
@@ -266,14 +300,14 @@ const es = {
     label: "Perfil",
     title: "Qué aporto a un equipo de arrecife",
     subtitle:
-      "Soltura en el campo, datos relevantes para coral y experiencia operativa — orientado a restauración, educación a guests y monitorización.",
+      "Soltura en el campo, datos relevantes para coral y experiencia operativa — orientado a restauración, educación a clientes y monitorización.",
     pillars: [
       {
         title: "Arrecife y campo",
         items: [
           "Clasificación de severidad del blanqueo coralino (NOAA CRW / DHW)",
           "PADI Rescue Diver · snorkel y buceo por España",
-          "IMR Dauin (mayo) — Divemaster + coral research assistant",
+          "Cómodo con compañeros en el agua — soltura Rescue Diver",
         ],
       },
       {
@@ -295,10 +329,10 @@ const es = {
     ],
   },
   dive: {
-    label: "En el agua",
+    label: "Video buceo",
     title: "Snorkel y buceo por España",
     subtitle:
-      "PADI Rescue Diver. Un vídeo corto sobre tiempo en el mar por España — soltura en el agua, energía con guests y por qué quiero trabajo de arrecife.",
+      "Os dejo aquí un cachito de mi corazón y de cómo me comporto en el agua.",
     comingSoon: "Hueco de vídeo · próximamente",
     comingBody:
       "Charla breve sobre salidas de snorkel y buceo por España — soltura en el agua, sitios que me marcaron y por qué quiero trabajo de arrecife con guests.",
@@ -340,23 +374,57 @@ const es = {
     decided: "Decisión registrada",
     decidedBody:
       "Snapshot bloqueado: alerta + refs de evidencia + versiones de reglas/indicadores + actor + marca temporal. Esta es la idea de utilidad del TFM — apoyar equipos de restauración sin automatización de caja negra.",
+    alertBadge: "Alerta candidata · Riesgo de blanqueo moderado",
+    alertTitle: "Punto · Cluster de frames — lagoon norte",
+    alertBody:
+      "DHW en aumento · banda de severidad del modelo Moderada · nivel de vigilancia CRW elevado. Regla v3.2 disparada sobre el paquete de indicadores “thermal_stress_7d”.",
+    scope: "Alcance",
+    scopeItems: [
+      "Red de sitios: arrecife de house reef",
+      "Incertidumbre: media (calibración local pendiente)",
+      "Etiqueta epistémica: apoyada en reglas, asistida por modelo",
+      "Revisión humana obligatoria antes de actuar",
+    ],
+    evidenceTitle: "Paquete de evidencia",
+    evidenceCards: [
+      { t: "Observación", d: "Anomalía SST +0,9 °C · últimos 7 días" },
+      { t: "Indicador", d: "DHW 4,2 · CRW Alert Level 1" },
+      { t: "Nota del modelo", d: "P(severo) 0,31 · SHAP: DHW, SST, profundidad" },
+    ],
+    optionsTitle: "Opciones de acción (decide una persona)",
+    options: [
+      {
+        id: "inspect",
+        title: "Priorizar inspección",
+        text: "Programar revisión snorkel/buceo de frames esta semana.",
+      },
+      {
+        id: "monitor",
+        title: "Aumentar foto-monitorización",
+        text: "Fotos diarias + avisos si el estrés continúa.",
+      },
+      {
+        id: "hold",
+        title: "Esperar · solo vigilancia",
+        text: "Mantener vigilancia térmica; sin refuerzo de campo salvo que suba el DHW.",
+      },
+    ],
   },
   goals: {
-    label: "Reefscapers · vía IMR",
+    label: "Rumbo",
     title: "Hacia dónde voy",
-    subtitleBefore:
-      "Oficio de restauración coralina, educación a guests y monitorización basada en evidencia — con formación confirmada en IMR Dauin y roles como ",
-    subtitleAfter: ".",
+    subtitle:
+      "Quiero dedicarme a la conservación del planeta. Los arrecifes de coral son motores vivos del océano: soy consciente de lo importantes que son y quiero ayudar a mantenerlos con vida.",
     cards: [
       {
         title: "Trabajo de campo en restauración",
         description:
-          "Apoyar recogida de fragmentos, trasplante, mantenimiento de frames y foto-monitorización — el día a día de los equipos de reefscaping.",
+          "Apoyar recogida de fragmentos, trasplante, mantenimiento de frames y foto-monitorización — el día a día de cuidar el arrecife.",
       },
       {
-        title: "Educación a guests y tiempo en el mar",
+        title: "Educación oceánica y tiempo en el mar",
         description:
-          "Snorkels guiados, charlas de vida marina y storytelling claro — convertir ciencia en experiencias memorables en resort.",
+          "Snorkels guiados, charlas de vida marina y storytelling claro — convertir ciencia en cuidado del mar.",
       },
       {
         title: "De los datos a las decisiones",
@@ -371,8 +439,7 @@ const es = {
   },
   footer: {
     line1: "Biólogo marino · Rescue Diver · 2026",
-    line2: "Clasificación severidad blanqueo · Utilidad TFM · IMR Dauin (mayo) · ",
-    cv: "CV PDF",
+    socialAria: "Perfiles en redes",
   },
   lang: {
     en: "EN",
