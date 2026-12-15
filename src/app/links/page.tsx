@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const LINKS = [
+const LINKS: { label: string; href: string; primary?: boolean }[] = [
   {
     label: "Portfolio",
     href: `${base}/`,
@@ -34,7 +34,7 @@ const LINKS = [
     label: "Contact",
     href: `mailto:${PROFILE.email}`,
   },
-] as const;
+];
 
 export default function LinksPage() {
   return (
