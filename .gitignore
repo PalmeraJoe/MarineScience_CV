@@ -18,6 +18,9 @@
 
 # production
 /build
+/out
+.tmp-api
+src/app/api.bak
 
 # misc
 .DS_Store

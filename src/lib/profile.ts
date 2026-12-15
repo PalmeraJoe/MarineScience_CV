@@ -15,9 +15,9 @@ export const PROFILE = {
     "MSc Data Science · completed",
     "IMR Dauin · accepted May",
   ],
-  cvPath: "/api/documents/cv",
-  tfm1PdfPath: "/api/documents/tfm",
-  tfm2MemoriaPath: "/documents/tfm2-memoria.pdf",
+  cvPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/Raul_Acuna_CV.pdf`,
+  tfm1PdfPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm-pesquerias.pdf`,
+  tfm2MemoriaPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm2-memoria.pdf`,
   /** Placeholder — replace with YouTube/Vimeo embed URL when ready */
   diveVideoUrl: null as string | null,
 } as const;

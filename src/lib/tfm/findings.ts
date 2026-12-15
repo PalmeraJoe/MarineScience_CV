@@ -12,7 +12,7 @@ export const TFM_META = {
     "José Mario González Pajuelo (i-UNAT-ULPGC)",
   ],
   master: "MSc Sustainable Fisheries Management — ULPGC",
-  pdfPath: "/api/documents/tfm",
+  pdfPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents/tfm-pesquerias.pdf`,
 } as const;
 
 export interface TFMFinding {
