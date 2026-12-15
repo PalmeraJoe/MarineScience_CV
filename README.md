@@ -1,31 +1,32 @@
-# Raúl Acuña Ruiz — Interactive CV
+# MarineScience_CV — Raúl Acuña Ruiz
 
-One-page portfolio / CV for reef data, field science, and marine research.
+Interactive one-page CV: reef data, field science, EN/ES toggle.
 
-**Live site:** (published after deploy)  
-**GitHub:** https://github.com/PalmeraJoe/MarineScience_CV
+## Links
 
-## Stack
+- **Repository:** https://github.com/PalmeraJoe/MarineScience_CV
+- **QR (for PDF / phone):** [`CV/qr-MarineScience_CV.png`](CV/qr-MarineScience_CV.png) → opens the GitHub repo  
+  After you connect **Vercel** to this repo, replace the QR target with the live `.vercel.app` URL so phones open the full site.
 
-- Next.js 15 (App Router) + TypeScript
-- Tailwind CSS — ocean theme
-- Framer Motion — transitions
-- React Three Fiber — 3D charts & jellyfish background
-- EN / ES language toggle
-
-## Quick start
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
-
 ## Documents
 
-- CV PDF: `/api/documents/cv` (files in `CV/`)
-- Coral thesis: `/documents/tfm2-memoria.pdf`
-- Fisheries thesis: `/documents/tfm-pesquerias.pdf`
+| File | Path |
+|------|------|
+| CV (EN) | `/documents/Raul_Acuna_CV.pdf` or `CV/Raul_Acuna_CV.pdf` |
+| CV (ES) | `CV/Raul_Acuna_CV_ES.pdf` |
+| Coral thesis | `/documents/tfm2-memoria.pdf` |
+| Fisheries thesis | `/documents/tfm-pesquerias.pdf` |
 
-QR for the live site: `public/cv-qr.png` (generated after deploy).
+## Publish the live site (everyone can open it)
+
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Import **PalmeraJoe/MarineScience_CV**
+3. Deploy → you get a public URL like `https://marine-science-cv.vercel.app`
+4. Ask to regenerate the QR with that URL for your PDF
