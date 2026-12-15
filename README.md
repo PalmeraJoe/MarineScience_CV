@@ -2,11 +2,12 @@
 
 Interactive one-page CV: reef data, field science, EN/ES toggle.
 
-## Live one-page
+## Live links
 
-**https://palmerajoe.github.io/MarineScience_CV/**
+- **Short hub (Instagram / QR):** https://palmerajoe.github.io  
+- **Full one-page:** https://palmerajoe.github.io/MarineScience_CV/
 
-Scan the QR in `CV/qr-MarineScience_CV.png` to open that site on your phone.
+Scan the QR in `CV/qr-MarineScience_CV.png` (also stamped on the Reefscapers PDF) → opens the short hub; tap **Portfolio** for the full site.
 
 ## Repository
 
@@ -24,5 +25,6 @@ npm run dev
 | File | Path on the live site |
 |------|------------------------|
 | CV (EN) | `/MarineScience_CV/documents/Raul_Acuna_CV.pdf` |
+| Reefscapers CV (QR) | `/MarineScience_CV/documents/Raul_Acuna_Reefscapers.pdf` |
 | Coral thesis | `/MarineScience_CV/documents/tfm2-memoria.pdf` |
 | Fisheries thesis | `/MarineScience_CV/documents/tfm-pesquerias.pdf` |
