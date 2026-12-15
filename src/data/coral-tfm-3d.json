@@ -1,0 +1,35 @@
+{
+  "title": "Classifying coral bleaching severity — 3D charts",
+  "source": "Classifying coral bleaching severity · Global Bleaching & Environmental Data · NOAA CRW",
+  "charts": [
+    {
+      "id": "validation-metrics",
+      "label": "Model performance",
+      "subtitle": "Spatially honest validation metrics",
+      "yLabel": "Score",
+      "max": 1,
+      "bars": [
+        { "id": "pr-auc", "label": "PR-AUC\n(site CV)", "value": 0.514, "color": "#ff6b9d" },
+        { "id": "brier", "label": "Brier\n(lower better)", "value": 0.099, "color": "#2dd4bf", "invertHeight": true, "displayMax": 0.25 },
+        { "id": "f1-delta", "label": "|Δ F1|\nsite group", "value": 0.044, "color": "#fb923c", "displayMax": 0.2 },
+        { "id": "crw-recall", "label": "CRW recall\nDHW≥4", "value": 0.338, "color": "#f472b6" },
+        { "id": "applicability", "label": "Applicability\n(LOO ocean)", "value": 0.36, "color": "#22d3ee" }
+      ]
+    },
+    {
+      "id": "shap-drivers",
+      "label": "SHAP drivers",
+      "subtitle": "Relative feature influence (demo scale)",
+      "yLabel": "Relative |SHAP|",
+      "max": 1,
+      "bars": [
+        { "id": "dhw", "label": "DHW", "value": 1.0, "color": "#ff4d6d" },
+        { "id": "sst", "label": "SST", "value": 0.82, "color": "#ff8c42" },
+        { "id": "depth", "label": "Depth", "value": 0.54, "color": "#2ec4b6" },
+        { "id": "lat", "label": "Latitude", "value": 0.41, "color": "#e879f9" },
+        { "id": "lon", "label": "Longitude", "value": 0.33, "color": "#38bdf8" },
+        { "id": "exposure", "label": "Exposure", "value": 0.28, "color": "#fbbf24" }
+      ]
+    }
+  ]
+}

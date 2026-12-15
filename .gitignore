@@ -1,0 +1,52 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+/.cache/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env
+.env*.local
+
+# local TLS / LAN certs — never commit
+/certs/
+/certificates/
+*.pfx
+*.p12
+*.key
+*.crt
+*.pem
+
+# heavy research workspaces (PDFs served from /public/documents)
+/TFM/
+/TFM2/
+/species-id/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

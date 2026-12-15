@@ -1,0 +1,1357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --imr-cyan: 52 198 244;
+    --imr-deep: 10 42 58;
+    --background: 210 50% 6%;
+    --foreground: 210 30% 98%;
+    --accent: 195 90% 58%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-slate-50 antialiased overflow-x-hidden;
+    background-color: #000000;
+  }
+
+  ::selection {
+    @apply bg-ocean-400/35 text-white;
+  }
+}
+
+/* Higher contrast body copy over the dark ocean / jellyfish scene */
+@layer utilities {
+  .aquarium-sphere .text-slate-500 {
+    color: rgb(186 198 214) !important; /* ~slate-400+ */
+  }
+
+  .aquarium-sphere .text-slate-400 {
+    color: rgb(214 222 232) !important; /* ~slate-300 */
+  }
+
+  .aquarium-sphere .text-slate-300 {
+    color: rgb(236 240 246) !important; /* ~slate-200 */
+  }
+
+  .aquarium-sphere .text-slate-200,
+  .aquarium-sphere .text-slate-200\/90 {
+    color: rgb(248 250 252) !important; /* slate-50 */
+  }
+
+  .aquarium-sphere .text-slate-100 {
+    color: #ffffff !important;
+  }
+
+  .aquarium-sphere .text-ocean-300 {
+    color: rgb(125 211 252) !important; /* ocean-300 → brighter cyan */
+  }
+
+  .aquarium-sphere .text-ocean-400 {
+    color: rgb(56 189 248) !important;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-14;
+  }
+
+  .section-reveal-wrapper {
+    position: relative;
+  }
+
+  .section-reveal-wrapper + .section-reveal-wrapper {
+    margin-top: -0.75rem;
+  }
+
+  .section-heading,
+  .content-surface {
+    padding: 0;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    outline: none;
+  }
+
+  .nav-bar {
+    @apply border border-white/10 backdrop-blur-2xl;
+    background: rgba(0, 2, 8, 0.42);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-link {
+    @apply text-slate-100 transition hover:text-ocean-300;
+  }
+
+  .content-footer {
+    @apply border-white/10 text-slate-200 backdrop-blur-md;
+    background: rgba(0, 2, 8, 0.45);
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-white md:text-4xl lg:text-5xl;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
+  }
+
+  .section-subtitle {
+    @apply mt-4 max-w-2xl text-lg text-slate-100;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/10 p-6 backdrop-blur-2xl transition-colors;
+    background: rgba(2, 8, 18, 0.42);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-[border-color,background-color,box-shadow] hover:border-ocean-400/40;
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(4, 16, 32, 0.55);
+    box-shadow:
+      0 12px 36px rgba(26, 102, 230, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 p-6 backdrop-blur-2xl md:p-8;
+    background: rgba(2, 8, 18, 0.5);
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, #d7ecff, #7dd3fc, #f4aaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-imr {
+    @apply rounded-full bg-ocean-400 px-6 py-3 text-sm font-semibold text-ocean-950 transition hover:bg-ocean-300;
+    box-shadow: 0 4px 24px rgba(52, 198, 244, 0.15);
+  }
+
+  .btn-imr:hover {
+    box-shadow: 0 8px 40px rgba(52, 198, 244, 0.2);
+  }
+
+  .btn-imr-outline {
+    @apply rounded-full border border-ocean-400/40 bg-white/5 px-6 py-3 text-sm font-medium text-ocean-300 backdrop-blur-sm transition hover:border-ocean-400 hover:bg-ocean-400/10 hover:text-white;
+  }
+
+  /* Jellyfish / Aurelia accent — warm orange bell */
+  .btn-medusa {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-medium backdrop-blur-sm transition;
+    border-color: rgba(255, 176, 96, 0.55);
+    color: #ffc889;
+    background: rgba(255, 176, 96, 0.08);
+    box-shadow: 0 4px 24px rgba(255, 140, 64, 0.12);
+  }
+
+  .btn-medusa:hover {
+    border-color: #ffb060;
+    color: #ffe0b8;
+    background: rgba(255, 176, 96, 0.18);
+    box-shadow: 0 8px 32px rgba(255, 140, 64, 0.22);
+  }
+
+  /* Language toggle — matches nav glass; ES uses jellyfish/medusa accent */
+  .lang-toggle {
+    @apply relative inline-grid grid-cols-2 items-center rounded-full p-0.5 text-[11px] font-semibold tracking-wide;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 2, 8, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+  }
+
+  .lang-toggle-thumb {
+    @apply pointer-events-none absolute top-0.5 bottom-0.5 rounded-full transition-[left,background,border-color,box-shadow] duration-300 ease-out;
+    left: 2px;
+    width: calc(50% - 2px);
+  }
+
+  .lang-toggle-thumb[data-side="es"] {
+    left: calc(50%);
+  }
+
+  .lang-toggle--en .lang-toggle-thumb {
+    background: rgba(52, 198, 244, 0.35);
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    box-shadow: 0 2px 12px rgba(52, 198, 244, 0.25);
+  }
+
+  .lang-toggle--es .lang-toggle-thumb {
+    background: rgba(255, 176, 96, 0.22);
+    border: 1px solid rgba(255, 176, 96, 0.7);
+    box-shadow:
+      0 2px 18px rgba(255, 140, 64, 0.4),
+      inset 0 0 12px rgba(255, 176, 96, 0.12);
+  }
+
+  .lang-toggle--es {
+    border-color: rgba(255, 176, 96, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 20px rgba(255, 140, 64, 0.12);
+  }
+
+  .lang-toggle-btn {
+    @apply relative z-10 rounded-full px-2.5 py-1 transition-colors duration-200;
+    color: rgb(203 213 225);
+  }
+
+  .lang-toggle-btn[aria-pressed="true"] {
+    color: #fff;
+  }
+
+  .lang-toggle--es .lang-toggle-btn[aria-pressed="true"] {
+    color: #ffe0b8;
+  }
+
+  .lang-toggle-btn:disabled {
+    cursor: wait;
+  }
+
+  /* Language axis flip — ES → right, EN → left */
+  html.lang-flip-on {
+    overflow: hidden;
+    perspective: 1400px;
+    perspective-origin: 50% 42%;
+  }
+
+  html.lang-flip-on::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      rgba(52, 198, 244, 0.12),
+      transparent 55%
+    );
+    opacity: 0;
+    animation: lang-flip-veil 0.94s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.lang-flip-on:has(.lang-flip--right)::before {
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      rgba(255, 176, 96, 0.14),
+      transparent 55%
+    );
+  }
+
+  .lang-flip-stage {
+    transform-origin: 50% 42%;
+    transform-style: preserve-3d;
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+  }
+
+  .lang-flip-stage.lang-flip-out.lang-flip--right {
+    animation: lang-flip-out-right 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .lang-flip-stage.lang-flip-in.lang-flip--right {
+    animation: lang-flip-in-right 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .lang-flip-stage.lang-flip-out.lang-flip--left {
+    animation: lang-flip-out-left 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .lang-flip-stage.lang-flip-in.lang-flip--left {
+    animation: lang-flip-in-left 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes lang-flip-out-right {
+    to {
+      transform: rotateY(-92deg) scale(0.94) translateZ(-80px);
+      opacity: 0.25;
+      filter: brightness(0.65) saturate(0.85);
+    }
+  }
+
+  @keyframes lang-flip-in-right {
+    from {
+      transform: rotateY(92deg) scale(0.94) translateZ(-80px);
+      opacity: 0.25;
+      filter: brightness(0.65) saturate(0.85);
+    }
+    to {
+      transform: rotateY(0deg) scale(1) translateZ(0);
+      opacity: 1;
+      filter: brightness(1) saturate(1);
+    }
+  }
+
+  @keyframes lang-flip-out-left {
+    to {
+      transform: rotateY(92deg) scale(0.94) translateZ(-80px);
+      opacity: 0.25;
+      filter: brightness(0.65) saturate(0.85);
+    }
+  }
+
+  @keyframes lang-flip-in-left {
+    from {
+      transform: rotateY(-92deg) scale(0.94) translateZ(-80px);
+      opacity: 0.25;
+      filter: brightness(0.65) saturate(0.85);
+    }
+    to {
+      transform: rotateY(0deg) scale(1) translateZ(0);
+      opacity: 1;
+      filter: brightness(1) saturate(1);
+    }
+  }
+
+  @keyframes lang-flip-veil {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    45% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lang-toggle-thumb {
+      transition: none;
+    }
+
+    .lang-flip-stage.lang-flip-out,
+    .lang-flip-stage.lang-flip-in {
+      animation: none !important;
+    }
+  }
+
+  .imr-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-sm text-sky-200 shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md;
+    background: rgba(2, 8, 18, 0.55);
+  }
+
+  .metric-chip {
+    @apply flex min-w-[6.5rem] flex-col items-center rounded-2xl border border-white/10 px-4 py-3 backdrop-blur-md;
+    background: rgba(2, 8, 18, 0.5);
+  }
+
+  .metric-chip-value {
+    @apply font-display text-xl font-semibold text-ocean-300 md:text-2xl;
+  }
+
+  .metric-chip-label {
+    @apply mt-1 text-xs uppercase tracking-wider text-slate-500;
+  }
+
+  .metric-card {
+    @apply rounded-2xl border border-white/10 p-4 backdrop-blur-md;
+    background: rgba(2, 8, 18, 0.45);
+  }
+
+  .metric-card-value {
+    @apply font-display text-2xl font-semibold text-ocean-300;
+  }
+
+  .metric-card-label {
+    @apply mt-1 text-xs leading-snug text-slate-400;
+  }
+
+  .viability-table thead {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .thesis-reader-layout {
+    @apply grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)];
+  }
+
+  .thesis-reader-nav {
+    @apply rounded-2xl border border-white/10 p-4 backdrop-blur-md;
+    background: rgba(2, 8, 18, 0.55);
+  }
+
+  .thesis-nav-btn {
+    @apply rounded-lg px-3 py-2 text-left text-sm text-slate-400 transition hover:bg-white/5 hover:text-slate-200;
+  }
+
+  .thesis-nav-btn-active {
+    @apply bg-ocean-400/15 text-ocean-300;
+  }
+
+  .thesis-reader-panel {
+    @apply max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 p-5 backdrop-blur-md md:p-8;
+    background: rgba(2, 8, 18, 0.6);
+  }
+
+  .thesis-markdown code {
+    font-size: 0.85em;
+  }
+
+  .chart-container {
+    @apply relative h-[420px] w-full overflow-hidden rounded-2xl border border-ocean-400/10 bg-ocean-900/50 backdrop-blur-sm md:h-[480px];
+  }
+
+  .chart-container-immersive {
+    @apply relative w-full overflow-visible;
+    height: min(64vh, 580px);
+    border-radius: 1.5rem;
+    background: transparent;
+    box-shadow:
+      inset 0 50px 90px rgba(0, 0, 0, 0.28),
+      inset 0 -60px 100px rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 196, 137, 0.14);
+  }
+
+  .chart-porthole-inner {
+    @apply absolute inset-0 overflow-visible;
+    transform: none !important;
+  }
+
+  .chart-interaction-hint {
+    @apply rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-center text-sm font-medium leading-relaxed text-slate-200 backdrop-blur-md;
+    text-wrap: balance;
+    box-shadow:
+      inset 0 0 24px rgba(255, 176, 96, 0.06),
+      0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (min-width: 768px) {
+    .chart-interaction-hint {
+      @apply text-base;
+    }
+  }
+
+  .aquarium-sphere {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ── Igloo-style scroll journey (tema arrecife) ── */
+  .journey-root {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .journey-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: auto;
+  }
+
+  .journey-canvas canvas {
+    background: transparent !important;
+  }
+
+  .journey-scroll-track {
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .journey-chapter {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 1.25rem 4rem;
+    scroll-snap-align: start;
+    pointer-events: none;
+  }
+
+  .journey-overlay-inner {
+    pointer-events: auto;
+    width: min(42rem, 100%);
+    max-height: min(85vh, 720px);
+    overflow-y: auto;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(2, 8, 18, 0.55);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+
+  .journey-kicker {
+    @apply text-xs font-medium uppercase tracking-widest text-ocean-400;
+  }
+
+  .journey-title {
+    @apply mt-3 font-display text-4xl font-semibold text-white md:text-5xl;
+  }
+
+  .journey-title-sm {
+    @apply mt-2 font-display text-2xl font-semibold text-white md:text-3xl;
+  }
+
+  .journey-lead {
+    @apply mt-4 text-base leading-relaxed text-slate-300;
+  }
+
+  .journey-hint {
+    @apply mt-6 text-sm text-slate-500;
+  }
+
+  .journey-dots {
+    position: fixed;
+    right: 1rem;
+    top: 50%;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .journey-dot {
+    height: 0.55rem;
+    width: 0.55rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .journey-dot--active {
+    background: #34c6f4;
+    transform: scale(1.35);
+  }
+
+  .journey-metric-list {
+    @apply mt-6 grid gap-3 sm:grid-cols-2;
+  }
+
+  .journey-cv-grid {
+    @apply mt-4 grid gap-3 sm:grid-cols-2;
+  }
+
+  .journey-panel {
+    @apply relative mt-6 rounded-xl border border-ocean-400/30 p-4;
+    background: rgba(4, 20, 40, 0.85);
+  }
+
+  .journey-panel-close {
+    @apply absolute right-2 top-2 rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white;
+  }
+
+  .journey-loop-sentinel {
+    height: 15vh;
+    pointer-events: none;
+  }
+
+  .journey-loop-hint {
+    animation: journey-loop-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes journey-loop-pulse {
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  html.journey-scroll {
+    scroll-snap-type: y proximity;
+  }
+
+  .page-axis {
+    width: min(48rem, calc(100vw - 1.5rem));
+    margin-inline: auto;
+    padding-inline: 0.85rem;
+  }
+
+  .page-axis-stack {
+    position: relative;
+    z-index: 10;
+  }
+
+  .page-axis .section-container {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 768px) {
+    .page-axis {
+      width: min(48rem, calc(100vw - 12rem));
+      padding-inline: 1.15rem;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .page-axis {
+      width: min(52rem, calc(100vw - 18rem));
+    }
+  }
+
+  /* ── Living ocean background ── */
+  .ocean-bg-base {
+    background: radial-gradient(
+        ellipse 80% 55% at 50% -10%,
+        #1a66e6 0%,
+        #041028 38%,
+        #000000 72%
+      ),
+      #000000;
+  }
+
+  .ocean-bg-mesh {
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(52, 198, 244, 0.28), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 85% 20%, rgba(34, 184, 230, 0.22), transparent 50%),
+      radial-gradient(ellipse 70% 55% at 10% 75%, rgba(8, 145, 178, 0.25), transparent 52%),
+      radial-gradient(ellipse 55% 40% at 90% 85%, rgba(249, 115, 22, 0.08), transparent 45%);
+    animation: mesh-shift 20s ease-in-out infinite alternate;
+  }
+
+  .ocean-orb {
+    filter: blur(60px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+  }
+
+  .ocean-orb-a {
+    top: -8%;
+    left: -6%;
+    background: radial-gradient(circle, rgba(52, 198, 244, 0.75) 0%, transparent 68%);
+    animation: orb-drift-a 16s ease-in-out infinite alternate;
+  }
+
+  .ocean-orb-b {
+    top: 28%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.6) 0%, transparent 70%);
+    animation: orb-drift-b 22s ease-in-out infinite alternate;
+  }
+
+  .ocean-orb-c {
+    bottom: 8%;
+    left: 8%;
+    background: radial-gradient(circle, rgba(21, 94, 117, 0.85) 0%, transparent 72%);
+    animation: orb-drift-c 18s ease-in-out infinite alternate;
+  }
+
+  .ocean-orb-d {
+    top: 52%;
+    left: 42%;
+    background: radial-gradient(circle, rgba(125, 211, 252, 0.45) 0%, transparent 75%);
+    animation: orb-drift-d 14s ease-in-out infinite alternate;
+  }
+
+  .ocean-rays {
+    background: repeating-linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 8%,
+      rgba(52, 198, 244, 0.04) 9%,
+      transparent 11%
+    );
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, transparent 75%);
+    animation: rays-sway 12s ease-in-out infinite alternate;
+  }
+
+  .ocean-caustics-layer {
+    background:
+      radial-gradient(ellipse 30% 22% at 30% 40%, rgba(165, 243, 252, 0.14) 0%, transparent 100%),
+      radial-gradient(ellipse 25% 18% at 70% 55%, rgba(52, 198, 244, 0.12) 0%, transparent 100%),
+      radial-gradient(ellipse 35% 20% at 50% 70%, rgba(34, 184, 230, 0.1) 0%, transparent 100%);
+    animation: caustics-drift 10s ease-in-out infinite alternate;
+    opacity: 0.85;
+  }
+
+  .ocean-plankton {
+    background-image:
+      radial-gradient(circle, rgba(165, 243, 252, 0.9) 0.6px, transparent 0.6px),
+      radial-gradient(circle, rgba(52, 198, 244, 0.7) 0.5px, transparent 0.5px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.5) 0.4px, transparent 0.4px);
+    background-size: 120px 120px, 180px 180px, 240px 240px;
+    background-position: 0 0, 40px 60px, 80px 20px;
+    opacity: 0.35;
+    animation: plankton-drift 40s linear infinite;
+  }
+
+  .ocean-floor-glow {
+    background: linear-gradient(
+      to top,
+      rgba(8, 145, 178, 0.22) 0%,
+      rgba(52, 198, 244, 0.08) 35%,
+      transparent 100%
+    );
+  }
+
+  @keyframes mesh-shift {
+    0% {
+      transform: scale(1) translate(0, 0);
+      opacity: 0.85;
+    }
+    100% {
+      transform: scale(1.08) translate(-2%, 2%);
+      opacity: 1;
+    }
+  }
+
+  @keyframes orb-drift-a {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(8%, 12%) scale(1.12);
+    }
+  }
+
+  @keyframes orb-drift-b {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(-10%, 8%) scale(1.08);
+    }
+  }
+
+  @keyframes orb-drift-c {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(6%, -8%) scale(1.15);
+    }
+  }
+
+  @keyframes orb-drift-d {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(-5%, -6%) scale(0.92);
+    }
+  }
+
+  @keyframes rays-sway {
+    0% {
+      transform: translateX(-3%) skewX(-2deg);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateX(3%) skewX(2deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes plankton-drift {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-120px);
+    }
+  }
+
+  .aquarium-shimmer {
+    background: linear-gradient(
+      125deg,
+      transparent 30%,
+      rgba(215, 236, 255, 0.03) 48%,
+      rgba(244, 170, 255, 0.04) 50%,
+      rgba(215, 236, 255, 0.03) 52%,
+      transparent 70%
+    );
+    background-size: 200% 200%;
+    animation: shimmer-pass 14s ease-in-out infinite;
+    opacity: 0.4;
+    mix-blend-mode: screen;
+  }
+
+  @keyframes shimmer-pass {
+    0% {
+      background-position: 100% 0%;
+    }
+    100% {
+      background-position: 0% 100%;
+    }
+  }
+
+  /* ── Dauin black-coral section separators (unused — kept for optional reuse) ── */
+  .reef-separator {
+    @apply relative mx-auto w-full max-w-[100vw];
+    height: clamp(8rem, 16vw, 12.5rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.55) 38%,
+      rgba(0, 0, 0, 0.72) 52%,
+      rgba(0, 0, 0, 0.55) 66%,
+      transparent 100%
+    );
+  }
+
+  .reef-separator__wash {
+    @apply pointer-events-none absolute inset-x-0 z-30;
+    height: 55%;
+  }
+
+  .reef-separator__wash--top {
+    top: 0;
+    background: linear-gradient(
+      to bottom,
+      #022a38 0%,
+      rgba(2, 42, 56, 0.85) 35%,
+      transparent 100%
+    );
+  }
+
+  .reef-separator__wash--bottom {
+    bottom: 0;
+    background: linear-gradient(
+      to top,
+      #022a38 0%,
+      rgba(2, 42, 56, 0.85) 35%,
+      transparent 100%
+    );
+  }
+
+  .reef-separator__shelf {
+    @apply absolute inset-x-0 bottom-0 top-[18%];
+    animation: coral-sway 16s ease-in-out infinite alternate;
+  }
+
+  .reef-separator__shelf--v1 {
+    animation-duration: 19s;
+    animation-delay: -5s;
+  }
+
+  .reef-separator__shelf--v2 {
+    animation-duration: 13s;
+    animation-delay: -8s;
+  }
+
+  .reef-separator__svg {
+    @apply h-full w-full;
+    min-width: 100%;
+    opacity: 1;
+  }
+
+  .reef-separator__haze {
+    @apply pointer-events-none absolute inset-0 z-20;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 55%, rgba(0, 0, 0, 0.5) 0%, transparent 72%),
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.35) 0%,
+        transparent 18%,
+        transparent 82%,
+        rgba(0, 0, 0, 0.35) 100%
+      );
+  }
+
+  @keyframes coral-sway {
+    0% {
+      transform: translateX(-1%) scale(1);
+    }
+    100% {
+      transform: translateX(1%) scale(1.015);
+    }
+  }
+
+  .scroll-bubble {
+    background: radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.75),
+      rgba(125, 211, 252, 0.45) 40%,
+      rgba(52, 198, 244, 0.3) 65%,
+      rgba(52, 198, 244, 0.08) 85%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+      inset 0 0 8px rgba(255, 255, 255, 0.45),
+      0 0 18px rgba(52, 198, 244, 0.35),
+      0 0 32px rgba(52, 198, 244, 0.12);
+    animation: bubble-rise linear infinite;
+  }
+
+  @keyframes bubble-rise {
+    0% {
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      transform: translateY(calc(var(--bubble-drift, 8px) * -4))
+        translateX(calc(var(--bubble-drift, 8px) * 0.6));
+    }
+    100% {
+      transform: translateY(calc(var(--bubble-drift, 8px) * -8))
+        translateX(calc(var(--bubble-drift, 8px) * -0.4));
+    }
+  }
+
+  .why-bullet:focus-visible {
+    @apply outline-none ring-2 ring-ocean-400/60 ring-offset-2 ring-offset-ocean-950;
+  }
+
+  /* ── 3D chart data bubbles (click popups) ── */
+  .chart-compare-dock {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    right: 4.5rem;
+    z-index: 24;
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .chart-data-chip {
+    width: 10.25rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 1.15rem;
+  }
+
+  .chart-data-chip.is-a {
+    border-color: rgba(255, 196, 137, 0.45);
+  }
+
+  .chart-data-chip.is-b {
+    border-color: rgba(125, 211, 252, 0.4);
+  }
+
+  .chart-data-chip-empty {
+    display: flex;
+    width: 10.25rem;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 1.15rem;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(8, 20, 36, 0.28)
+      );
+    padding: 0.55rem 0.7rem;
+    backdrop-filter: blur(14px);
+  }
+
+  .chart-data-bubble {
+    position: relative;
+    width: 10.25rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 196, 137, 0.08) 42%,
+        rgba(8, 28, 48, 0.38)
+      );
+    padding: 0.5rem 0.65rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -8px 18px rgba(52, 198, 244, 0.08),
+      0 0 16px rgba(52, 198, 244, 0.14),
+      0 8px 20px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .chart-data-bubble-compare {
+    width: min(18.5rem, 100%);
+    border-radius: 1.15rem;
+  }
+
+  .chart-data-bubble-shine {
+    pointer-events: none;
+    position: absolute;
+    left: 12%;
+    top: 8%;
+    height: 2rem;
+    width: 2rem;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.55),
+      transparent 70%
+    );
+    opacity: 0.7;
+  }
+
+  @keyframes chart-data-bubble-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* ── 3D chart scene controls (zoom + rotation) ── */
+  .chart-scene-controls {
+    position: absolute;
+    bottom: 1.15rem;
+    left: 50%;
+    z-index: 25;
+    display: flex;
+    transform: translateX(-50%);
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    pointer-events: none;
+  }
+
+  .chart-zoom-dock {
+    position: absolute;
+    right: 0.85rem;
+    top: 42%;
+    z-index: 25;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .chart-zoom-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.48rem 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 196, 137, 0.08) 42%,
+        rgba(8, 28, 48, 0.42)
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -8px 18px rgba(52, 198, 244, 0.08),
+      0 0 22px rgba(52, 198, 244, 0.22),
+      0 8px 22px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(14px);
+  }
+
+  .chart-zoom-bar-label {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: rgba(226, 242, 255, 0.78);
+  }
+
+  .chart-zoom-bar-end {
+    width: 0.85rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: rgba(125, 211, 252, 0.85);
+  }
+
+  .chart-zoom-bar-end-plus {
+    color: rgba(255, 196, 137, 0.95);
+  }
+
+  .chart-zoom-range-wrap {
+    display: flex;
+    height: 8.6rem;
+    width: 1.3rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chart-zoom-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 8.6rem;
+    height: 5px;
+    cursor: pointer;
+    border-radius: 9999px;
+    transform: rotate(-90deg);
+    background: linear-gradient(
+      90deg,
+      rgba(52, 198, 244, 0.28),
+      rgba(125, 211, 252, 0.55) 45%,
+      rgba(255, 176, 96, 0.9)
+    );
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.35),
+      0 0 10px rgba(255, 176, 96, 0.18);
+  }
+
+  .chart-zoom-range:focus-visible {
+    outline: 2px solid rgba(52, 198, 244, 0.55);
+    outline-offset: 3px;
+  }
+
+  .chart-zoom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: -5.5px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.95),
+      rgba(255, 196, 137, 0.7) 42%,
+      rgba(52, 198, 244, 0.55) 78%,
+      rgba(52, 198, 244, 0.2) 100%
+    );
+    box-shadow:
+      inset 0 0 6px rgba(255, 255, 255, 0.55),
+      0 0 12px rgba(255, 176, 96, 0.55),
+      0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .chart-zoom-range::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 9999px;
+    background: transparent;
+  }
+
+  .chart-zoom-range::-moz-range-thumb {
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.95),
+      rgba(255, 196, 137, 0.7) 42%,
+      rgba(52, 198, 244, 0.55) 78%
+    );
+    box-shadow:
+      inset 0 0 6px rgba(255, 255, 255, 0.55),
+      0 0 12px rgba(255, 176, 96, 0.55);
+  }
+
+  .chart-zoom-range::-moz-range-track {
+    height: 5px;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+  }
+
+  .chart-rotation-bubble-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    pointer-events: none;
+  }
+
+  .chart-rotation-bubble {
+    position: relative;
+    display: flex;
+    height: 3.25rem;
+    width: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: radial-gradient(
+      circle at 30% 28%,
+      rgba(255, 255, 255, 0.75),
+      rgba(125, 211, 252, 0.45) 42%,
+      rgba(52, 198, 244, 0.28) 68%,
+      rgba(52, 198, 244, 0.1) 88%
+    );
+    box-shadow:
+      inset 0 0 12px rgba(255, 255, 255, 0.45),
+      0 0 22px rgba(52, 198, 244, 0.35),
+      0 4px 16px rgba(0, 0, 0, 0.35);
+    cursor: grab;
+    touch-action: none;
+    animation: chart-rotation-bubble-float 4.5s ease-in-out infinite;
+  }
+
+  .chart-rotation-bubble:active {
+    cursor: grabbing;
+    animation: none;
+  }
+
+  .chart-rotation-bubble-shine {
+    pointer-events: none;
+    position: absolute;
+    left: 22%;
+    top: 18%;
+    height: 1.1rem;
+    width: 1.1rem;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.85),
+      transparent 70%
+    );
+  }
+
+  .chart-rotation-bubble-core {
+    pointer-events: none;
+    height: 0.65rem;
+    width: 0.65rem;
+    border-radius: 9999px;
+    background: rgba(52, 198, 244, 0.55);
+    box-shadow: 0 0 10px rgba(52, 198, 244, 0.65);
+  }
+
+  @keyframes chart-rotation-bubble-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .bubble-hit {
+    cursor: pointer;
+  }
+
+  .bubble-hit:focus-visible {
+    @apply ring-2 ring-ocean-400/50 ring-offset-2 ring-offset-transparent;
+    border-radius: 9999px;
+  }
+
+  .bubble-shard {
+    animation: shard-fly 0.42s ease-out forwards;
+    transform: rotate(var(--shard-angle)) translateX(0);
+  }
+
+  .bubble-flash {
+    animation: bubble-flash 0.35s ease-out forwards;
+  }
+
+  @keyframes shard-fly {
+    0% {
+      opacity: 1;
+      transform: rotate(var(--shard-angle)) translateX(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--shard-angle)) translateX(var(--shard-dist)) scale(0.2);
+    }
+  }
+
+  @keyframes bubble-flash {
+    0% {
+      opacity: 0.85;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(2.2);
+    }
+  }
+
+  .aquarium-vignette {
+    background: radial-gradient(
+      circle at 50% 45%,
+      transparent 0%,
+      transparent 35%,
+      rgba(4, 31, 44, 0.4) 65%,
+      rgba(4, 31, 44, 0.88) 100%
+    );
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.4);
+  }
+
+  .aquarium-caustics {
+    background:
+      radial-gradient(
+        ellipse 50% 40% at 20% 20%,
+        rgba(52, 198, 244, 0.18) 0%,
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 40% 30% at 78% 30%,
+        rgba(125, 211, 252, 0.14) 0%,
+        transparent 52%
+      ),
+      radial-gradient(
+        ellipse 45% 35% at 55% 75%,
+        rgba(34, 184, 230, 0.12) 0%,
+        transparent 55%
+      );
+    animation: caustics-drift 14s ease-in-out infinite alternate;
+    opacity: 0.75;
+  }
+
+  .aquarium-caustics-alt {
+    animation: caustics-drift-alt 11s ease-in-out infinite alternate-reverse;
+    opacity: 0.55;
+    mix-blend-mode: screen;
+  }
+
+  @keyframes caustics-drift-alt {
+    0% {
+      transform: translate(-3%, -2%) scale(1) rotate(0deg);
+    }
+    100% {
+      transform: translate(5%, 4%) scale(1.1) rotate(2deg);
+    }
+  }
+
+  @keyframes caustics-drift {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(6%, 5%) scale(1.12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ocean-bg-mesh,
+    .ocean-orb,
+    .ocean-rays,
+    .ocean-caustics-layer,
+    .ocean-plankton,
+    .aquarium-shimmer,
+    .aquarium-caustics,
+    .scroll-bubble,
+    .reef-separator__shelf {
+      animation: none !important;
+    }
+  }
+
+  .aquarium-section-wrapper {
+    transform-style: preserve-3d;
+  }
+
+  /* legacy alias */
+  .aquarium-section-wrapper,
+  .section-reveal-wrapper {
+    transform-style: flat;
+  }
+
+  .imr-skill-pill {
+    @apply rounded-full border border-ocean-400/20 bg-ocean-800/30 px-3 py-1 text-xs text-ocean-300/90;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

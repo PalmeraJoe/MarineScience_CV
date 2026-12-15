@@ -1,0 +1,389 @@
+import type { Locale } from "./types";
+
+const en = {
+  nav: {
+    path: "Path",
+    dive: "Dive",
+    bleaching: "Bleaching severity",
+    utility: "TFM utility",
+    fisheries: "Fisheries thesis",
+  },
+  hero: {
+    hookTitle: "From bleaching data to living reefs",
+    role: "Marine biologist · Reef data & field science",
+    summary:
+      "Marine sciences (UVigo) and sustainable fisheries management (ULPGC), with a recently completed MSc in Data Science. I combine coral-bleaching analysis, Ocean Data Platform workflows, and daily operational work at a fish market with PADI Rescue Diver experience across Spain. Next: confirmed IMR placement in Dauin (May) — Divemaster + coral research assistant — aiming at reef restoration and guest education roles such as Reefscapers.",
+    badges: [
+      "PADI Rescue Diver",
+      "MSc Data Science · completed",
+      "IMR Dauin · accepted May",
+    ],
+    ctaBleaching: "Bleaching severity",
+    ctaDive: "In the water",
+    ctaCv: "CV (PDF)",
+  },
+  trajectory: {
+    label: "Path",
+    title: "Education & experience",
+    subtitle:
+      "Lonja (current), ODP Academy + QGIS, IEO-CSIC, completed Data Science MSc, and confirmed IMR Dauin (May) — Divemaster + coral research assistant.",
+    items: {
+      lonja: {
+        title: "Marine biologist & technical assistant",
+        period: "Current",
+        highlight:
+          "Day-to-day fisheries operations: biological support, technical assistance and contact with the sector — pace, responsibility and applied marine science.",
+      },
+      "imr-dauin": {
+        title: "Research Assistant + Divemaster",
+        period: "Accepted · May",
+        highlight:
+          "Confirmed place: PADI Divemaster pathway and coral research assistant training — reef surveys, impact protocols and underwater field work.",
+      },
+      odp: {
+        title: "Ocean Data Platform Academy",
+        period: "Recent",
+        highlight:
+          "Python + ODP API and QGIS: coral reef layers (UNEP-WCMC), seagrass, ProtectedSeas; GeoJSON workflows for Negros / Dauin–Apo and Galicia (Cíes).",
+      },
+      "master-ds": {
+        title: "MSc Data Science & Business Analytics",
+        period: "Completed recently",
+        highlight:
+          "Thesis track on coral bleaching severity classification (NOAA CRW) with spatially honest validation — flagship project on this page.",
+      },
+      "csic-ieo": {
+        title: "Research Fisheries Data Specialist",
+        period: "May – Sep 2025",
+        highlight:
+          "PELACUS campaigns (1992–2024): SST impact on mackerel, R & Python workflows, regularised regression and reproducible fisheries reporting.",
+      },
+      "master-pesquerias": {
+        title: "MSc Sustainable Management of Fishery Resources",
+        period: "9.4/10 · 2024–2025",
+        highlight:
+          "Thesis: temperature and parental attributes of Iberian mackerel. Fisheries science, biological modelling in R, MPA plans & stakeholders.",
+      },
+      "grado-mar": {
+        title: "BSc Marine Sciences",
+        period: "2019–2024",
+        highlight:
+          "Thesis: beach-width variability, artisanal fishing and shellfish gathering — satellite imagery and in situ observations.",
+      },
+    },
+  },
+  skills: {
+    label: "Fit",
+    title: "What I bring to a reef team",
+    subtitle:
+      "Field comfort, coral-relevant data skills, and operational experience — aimed at restoration, guest education and monitoring.",
+    pillars: [
+      {
+        title: "Reef & field",
+        items: [
+          "Coral bleaching severity classification (NOAA CRW / DHW)",
+          "PADI Rescue Diver · snorkel & dive sites across Spain",
+          "IMR Dauin (May) — Divemaster + coral research assistant",
+        ],
+      },
+      {
+        title: "Data & monitoring",
+        items: [
+          "Ocean Data Platform (ODP Academy) + QGIS — coral / MPA layers",
+          "R, Python, spatial validation, SHAP explainability",
+          "TFM utility — human-in-the-loop decision support for reef alerts",
+        ],
+      },
+      {
+        title: "People & operations",
+        items: [
+          "Guest-ready English + Spanish",
+          "Marine biologist & technical assistant — Lonja San Juan (Redondela)",
+          "Reports, talks and visual storytelling for non-specialists",
+        ],
+      },
+    ],
+  },
+  dive: {
+    label: "In the water",
+    title: "Snorkel & diving across Spain",
+    subtitle:
+      "PADI Rescue Diver. A short video about ocean time around Spain — comfort in the water, guest-ready energy, and why I want reef work.",
+    comingSoon: "Video slot · coming soon",
+    comingBody:
+      "Short talk on snorkel and dive outings across Spain — comfort in the water, sites that shaped me, and why I want reef work with guests.",
+  },
+  tfm2: {
+    label: "MSc Data Science thesis",
+    title: "Classifying coral bleaching severity",
+    subtitle:
+      "Global Bleaching & Environmental Data · NOAA CRW · 34,515 obs. · 11,068 sites. ML pipeline with spatially honest validation, Coral Reef Watch baseline and SHAP explainability — the scientific base for prioritising reef monitoring.",
+    readPdf: "Read full thesis (PDF)",
+    findings: [
+      {
+        title: "Site-level validation",
+        text: "Depth-capped Random Forest (max_depth=8) + DHW keeps operational value on monitored networks.",
+      },
+      {
+        title: "Method honesty",
+        text: "Grouping by Site_ID yields a bounded drop versus collapse of an unregularised forest.",
+      },
+      {
+        title: "NOAA competitor",
+        text: "CRW DHW≥4 sets the bar; added value is prioritisation and local calibration.",
+      },
+      {
+        title: "Geographic transfer",
+        text: "Leave-one-ocean-out: limited generalisation; the model needs an explicit applicability area.",
+      },
+    ],
+  },
+  utility: {
+    label: "From thesis → tool · TFM utility",
+    title: "How a reef alert becomes a decision",
+    subtitle:
+      "Mini demo of a practical utility from the coral TFM: data and rules surface an alert, evidence stays visible, and a human chooses the action. Critical path stays auditable — AI assists, it does not decide.",
+    steps: ["1 · Alert", "2 · Evidence", "3 · Options", "4 · Human"],
+    openEvidence: "Open evidence package",
+    assemble: "Assemble DSS options",
+    replay: "Replay demo",
+    decided: "Decision recorded",
+    decidedBody:
+      "Snapshot locked: alert + evidence refs + rule/indicator versions + actor + timestamp. This is the TFM utility idea — support restoration teams without black-box automation.",
+  },
+  goals: {
+    label: "Reefscapers · IMR pathway",
+    title: "Where this is headed",
+    subtitleBefore: "Coral restoration field craft, guest ocean education, and evidence-based monitoring — via confirmed IMR Dauin training and roles like ",
+    subtitleAfter: ".",
+    cards: [
+      {
+        title: "Coral restoration field work",
+        description:
+          "Support fragment collection, transplanting, frame maintenance and photo monitoring — the daily craft of reefscaping teams.",
+      },
+      {
+        title: "Guest education & ocean time",
+        description:
+          "Guided snorkels, marine-life talks and clear storytelling — turning science into memorable resort experiences.",
+      },
+      {
+        title: "From data to decisions",
+        description:
+          "Reports, evidence packages and decision-support flows from the TFM so monitoring feeds real human choices on the reef.",
+      },
+    ],
+  },
+  fisheries: {
+    label: "MSc Thesis · ULPGC 2024/2025",
+    readPdf: "Read full thesis (PDF)",
+  },
+  footer: {
+    line1: "Marine biologist · Rescue Diver · 2026",
+    line2: "Classifying coral bleaching severity · TFM utility · IMR Dauin (May) · ",
+    cv: "CV PDF",
+  },
+  lang: {
+    en: "EN",
+    es: "ES",
+    aria: "Switch language",
+  },
+} as const;
+
+const es = {
+  nav: {
+    path: "Trayectoria",
+    dive: "Buceo",
+    bleaching: "Severidad blanqueo",
+    utility: "Utilidad TFM",
+    fisheries: "TFM pesquerías",
+  },
+  hero: {
+    hookTitle: "De datos de blanqueo a arrecifes vivos",
+    role: "Biólogo marino · Datos de arrecife y trabajo de campo",
+    summary:
+      "Ciencias del mar (UVigo) y gestión sostenible de recursos pesqueros (ULPGC), con un máster en Data Science recién terminado. Combino análisis de blanqueo coralino, flujos Ocean Data Platform y trabajo diario en lonja con PADI Rescue Diver por toda España. Siguiente paso: plaza confirmada en IMR Dauin (mayo) — Divemaster + coral research assistant — orientado a restauración de arrecifes y equipos como Reefscapers.",
+    badges: [
+      "PADI Rescue Diver",
+      "MSc Data Science · finalizado",
+      "IMR Dauin · aceptado mayo",
+    ],
+    ctaBleaching: "Severidad blanqueo",
+    ctaDive: "En el agua",
+    ctaCv: "CV (PDF)",
+  },
+  trajectory: {
+    label: "Trayectoria",
+    title: "Formación y experiencia",
+    subtitle:
+      "Lonja (actual), ODP Academy + QGIS, IEO-CSIC, máster Data Science finalizado e IMR Dauin confirmado (mayo) — Divemaster + coral research assistant.",
+    items: {
+      lonja: {
+        title: "Biólogo marino y asistente técnico",
+        period: "Actualidad",
+        highlight:
+          "Operativa diaria en lonja: apoyo biológico, asistencia técnica y contacto con el sector — ritmo, responsabilidad y ciencia marina aplicada.",
+      },
+      "imr-dauin": {
+        title: "Research Assistant + Divemaster",
+        period: "Aceptado · Mayo",
+        highlight:
+          "Plaza confirmada: vía PADI Divemaster y formación como coral research assistant — censos de arrecife, protocolos de impacto y trabajo submarino.",
+      },
+      odp: {
+        title: "Ocean Data Platform Academy",
+        period: "Reciente",
+        highlight:
+          "Python + API ODP y QGIS: capas de coral (UNEP-WCMC), praderas, ProtectedSeas; flujos GeoJSON en Negros / Dauin–Apo y Galicia (Cíes).",
+      },
+      "master-ds": {
+        title: "MSc Data Science & Business Analytics",
+        period: "Finalizado recientemente",
+        highlight:
+          "Línea de TFM sobre clasificación de severidad del blanqueo coralino (NOAA CRW) con validación espacial honesta — proyecto estrella de esta página.",
+      },
+      "csic-ieo": {
+        title: "Especialista en datos pesqueros de investigación",
+        period: "May – Sep 2025",
+        highlight:
+          "Campañas PELACUS (1992–2024): impacto de la SST en caballa, flujos R y Python, regresión regularizada e informes pesqueros reproducibles.",
+      },
+      "master-pesquerias": {
+        title: "Máster en Gestión Sostenible de Recursos Pesqueros",
+        period: "9,4/10 · 2024–2025",
+        highlight:
+          "TFM: temperatura y atributos parentales de la caballa ibérica. Ciencia pesquera, modelización biológica en R, planes de AMP y stakeholders.",
+      },
+      "grado-mar": {
+        title: "Grado en Ciencias del Mar",
+        period: "2019–2024",
+        highlight:
+          "TFG: variabilidad del ancho de playa, pesca artesanal y marisqueo — imágenes de satélite y observaciones in situ.",
+      },
+    },
+  },
+  skills: {
+    label: "Perfil",
+    title: "Qué aporto a un equipo de arrecife",
+    subtitle:
+      "Soltura en el campo, datos relevantes para coral y experiencia operativa — orientado a restauración, educación a guests y monitorización.",
+    pillars: [
+      {
+        title: "Arrecife y campo",
+        items: [
+          "Clasificación de severidad del blanqueo coralino (NOAA CRW / DHW)",
+          "PADI Rescue Diver · snorkel y buceo por España",
+          "IMR Dauin (mayo) — Divemaster + coral research assistant",
+        ],
+      },
+      {
+        title: "Datos y monitorización",
+        items: [
+          "Ocean Data Platform (ODP Academy) + QGIS — capas coral / AMP",
+          "R, Python, validación espacial, explicabilidad SHAP",
+          "Utilidad TFM — apoyo a decisiones human-in-the-loop para alertas",
+        ],
+      },
+      {
+        title: "Personas y operativa",
+        items: [
+          "Inglés y español listos para guests",
+          "Biólogo marino y asistente técnico — Lonja San Juan (Redondela)",
+          "Informes, charlas y storytelling visual para no especialistas",
+        ],
+      },
+    ],
+  },
+  dive: {
+    label: "En el agua",
+    title: "Snorkel y buceo por España",
+    subtitle:
+      "PADI Rescue Diver. Un vídeo corto sobre tiempo en el mar por España — soltura en el agua, energía con guests y por qué quiero trabajo de arrecife.",
+    comingSoon: "Hueco de vídeo · próximamente",
+    comingBody:
+      "Charla breve sobre salidas de snorkel y buceo por España — soltura en el agua, sitios que me marcaron y por qué quiero trabajo de arrecife con guests.",
+  },
+  tfm2: {
+    label: "TFM · Data Science",
+    title: "Clasificación de la severidad del blanqueo coralino",
+    subtitle:
+      "Global Bleaching & Environmental Data · NOAA CRW · 34.515 obs. · 11.068 emplazamientos. Pipeline ML con validación espacial honesta, baseline Coral Reef Watch y explicabilidad SHAP — la base científica para priorizar la monitorización de arrecifes.",
+    readPdf: "Leer memoria completa (PDF)",
+    findings: [
+      {
+        title: "Validación por sitio",
+        text: "Random Forest acotado (max_depth=8) + DHW mantiene utilidad operativa en redes ya monitorizadas.",
+      },
+      {
+        title: "Honestidad metodológica",
+        text: "Al agrupar por Site_ID la caída es acotada frente al colapso de un bosque sin regularizar.",
+      },
+      {
+        title: "Competidor NOAA",
+        text: "La regla CRW DHW≥4 marca el listón; el valor añadido está en priorización y calibración local.",
+      },
+      {
+        title: "Transferencia geográfica",
+        text: "Leave-one-ocean-out: generalización limitada; el modelo exige un área de aplicabilidad explícita.",
+      },
+    ],
+  },
+  utility: {
+    label: "De la tesis → herramienta · Utilidad TFM",
+    title: "Cómo una alerta de arrecife se convierte en decisión",
+    subtitle:
+      "Mini demo de una utilidad práctica del TFM de corales: datos y reglas generan una alerta, la evidencia se mantiene visible y una persona elige la acción. La ruta crítica queda auditable — la IA asiste, no decide.",
+    steps: ["1 · Alerta", "2 · Evidencia", "3 · Opciones", "4 · Humano"],
+    openEvidence: "Abrir paquete de evidencia",
+    assemble: "Montar opciones DSS",
+    replay: "Repetir demo",
+    decided: "Decisión registrada",
+    decidedBody:
+      "Snapshot bloqueado: alerta + refs de evidencia + versiones de reglas/indicadores + actor + marca temporal. Esta es la idea de utilidad del TFM — apoyar equipos de restauración sin automatización de caja negra.",
+  },
+  goals: {
+    label: "Reefscapers · vía IMR",
+    title: "Hacia dónde voy",
+    subtitleBefore:
+      "Oficio de restauración coralina, educación a guests y monitorización basada en evidencia — con formación confirmada en IMR Dauin y roles como ",
+    subtitleAfter: ".",
+    cards: [
+      {
+        title: "Trabajo de campo en restauración",
+        description:
+          "Apoyar recogida de fragmentos, trasplante, mantenimiento de frames y foto-monitorización — el día a día de los equipos de reefscaping.",
+      },
+      {
+        title: "Educación a guests y tiempo en el mar",
+        description:
+          "Snorkels guiados, charlas de vida marina y storytelling claro — convertir ciencia en experiencias memorables en resort.",
+      },
+      {
+        title: "De los datos a las decisiones",
+        description:
+          "Informes, paquetes de evidencia y flujos de apoyo a la decisión desde el TFM para que la monitorización alimente elecciones reales en el arrecife.",
+      },
+    ],
+  },
+  fisheries: {
+    label: "TFM · ULPGC 2024/2025",
+    readPdf: "Leer memoria completa (PDF)",
+  },
+  footer: {
+    line1: "Biólogo marino · Rescue Diver · 2026",
+    line2: "Clasificación severidad blanqueo · Utilidad TFM · IMR Dauin (mayo) · ",
+    cv: "CV PDF",
+  },
+  lang: {
+    en: "EN",
+    es: "ES",
+    aria: "Cambiar idioma",
+  },
+};
+
+export const messages: Record<Locale, typeof en> = {
+  en,
+  es: es as unknown as typeof en,
+};
+
+export type Messages = typeof en;
