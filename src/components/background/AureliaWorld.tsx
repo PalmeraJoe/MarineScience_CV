@@ -21,16 +21,28 @@ const FLOCK: {
   { origin: [0, -7.1, 0], scale: 0.95, phase: 4.0, speed: 0.96, radius: 7.4, theta0: 5.4 },
 ];
 
-export default function AureliaWorld() {
+export default function AureliaWorld({
+  onFlockReady,
+}: {
+  onFlockReady?: () => void;
+}) {
   const { camera, size } = useThree();
   const scroll = useRef(0);
   const mouse = useRef({ x: 0, y: 0 });
   const target = useRef(new THREE.Vector3(0, 0, 0));
+  const signaled = useRef(false);
 
   const count = useMemo(
     () => (size.width < 768 ? 3 : 4),
     [size.width]
   );
+
+  useEffect(() => {
+    if (signaled.current) return;
+    signaled.current = true;
+    // Flock is mounted (last jellyfish included) — parent warms a few frames
+    onFlockReady?.();
+  }, [count, onFlockReady]);
 
   useEffect(() => {
     const onScroll = () => {

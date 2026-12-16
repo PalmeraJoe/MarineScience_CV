@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
+import { signalOceanReady } from "@/lib/oceanReady";
 
 const AureliaNativeCanvas = dynamic(
   () => import("./AureliaNativeCanvas"),
@@ -24,6 +25,7 @@ export default function AureliaCanvas() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setMode("off");
+      signalOceanReady();
       return;
     }
     if (!("gpu" in navigator)) {

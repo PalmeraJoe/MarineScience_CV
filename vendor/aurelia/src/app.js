@@ -91,7 +91,10 @@ class App {
       const medusa = new Medusa(this.renderer, this.physics, this.bridge);
       this.scene.add(medusa.object);
       this.physics.addObject(medusa);
+      // Report after each medusa so the boot waits for the full flock
+      await progressCallback(0.5 + (0.1 * (i + 1)) / count);
     }
+    this.medusaCount = this.bridge.medusae.length;
     this.physics.addObject(this.bridge);
 
     await progressCallback(0.6);

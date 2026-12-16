@@ -3,7 +3,11 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect, useState } from "react";
 import * as THREE from "three";
+import { signalOceanReady } from "@/lib/oceanReady";
 import AureliaWorld from "./AureliaWorld";
+
+/** Warm frames after the flock mounts so nothing “pops in” on reveal. */
+const WARM_FRAMES = 12;
 
 export default function AureliaWebGLFallback() {
   const [on, setOn] = useState(true);
@@ -35,11 +39,25 @@ export default function AureliaWebGLFallback() {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.12;
           gl.outputColorSpace = THREE.SRGBColorSpace;
-          requestAnimationFrame(() => setReady(true));
         }}
       >
         <Suspense fallback={null}>
-          <AureliaWorld />
+          <AureliaWorld
+            onFlockReady={() => {
+              // Let a few frames settle, then enter the one-pager
+              let left = WARM_FRAMES;
+              const tick = () => {
+                left -= 1;
+                if (left > 0) {
+                  requestAnimationFrame(tick);
+                  return;
+                }
+                setReady(true);
+                signalOceanReady();
+              };
+              requestAnimationFrame(tick);
+            }}
+          />
         </Suspense>
       </Canvas>
     </div>

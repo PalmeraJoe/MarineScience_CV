@@ -3,6 +3,7 @@ import AquariumOverlay from "@/components/layout/AquariumOverlay";
 import AquariumSection from "@/components/layout/AquariumSection";
 import HomeEffects from "@/components/layout/HomeEffects";
 import OceanBackground from "@/components/layout/OceanBackground";
+import OceanBootScreen from "@/components/layout/OceanBootScreen";
 import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ProfessionalHeroSection from "@/components/sections/ProfessionalHeroSection";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <OceanBackground />
       <HomeEffects />
       <AquariumOverlay />
+      <OceanBootScreen />
 
       <main className="aquarium-sphere relative min-h-screen overflow-x-hidden">
         <SiteNav />

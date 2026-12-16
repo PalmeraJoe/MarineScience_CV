@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { signalOceanReady } from "@/lib/oceanReady";
+
+/** Extra simulated frames after the last medusa exists — flock settles while hidden. */
+const WARM_FRAMES = 18;
 
 /**
  * Native holtsetio/aurelia engine (MIT) — WebGPU + Verlet compute.
  * Calls onUnavailable so the parent can switch to the WebGL flock.
- * Fades in once the first frames are ready (ocean base stays visible underneath).
+ * Signals ocean-ready only after the full flock is created + warmed (no spawn flash).
  */
 export default function AureliaNativeCanvas({
   onUnavailable,
@@ -102,7 +106,11 @@ export default function AureliaNativeCanvas({
       renderer = gpuRenderer;
 
       const instance = new App(gpuRenderer);
-      await instance.init(async () => {});
+      let lastMedusaProgress = 0;
+      await instance.init(async (p: number) => {
+        // 0.5→0.6 is per-medusa progress from App.init
+        if (p >= 0.5 && p <= 0.6) lastMedusaProgress = p;
+      });
       if (disposed) {
         instance.dispose?.();
         gpuRenderer.dispose();
@@ -110,11 +118,28 @@ export default function AureliaNativeCanvas({
       }
       app = instance;
 
+      const flockSize =
+        (instance as { medusaCount?: number }).medusaCount ??
+        (instance as { bridge?: { medusae?: unknown[] } }).bridge?.medusae
+          ?.length ??
+        0;
+      if (flockSize < 1 && lastMedusaProgress < 0.59) {
+        // Init finished without a usable flock — still allow boot to proceed
+        console.warn("Aurelia init finished with empty flock");
+      }
+
       // Ensure camera/viewport match the real host size after init
       instance.resize?.(host.clientWidth, host.clientHeight);
 
       const clock = new THREE.Clock();
-      let warmed = false;
+      let warmLeft = WARM_FRAMES;
+      let signaled = false;
+      const markReady = () => {
+        if (signaled || disposed) return;
+        signaled = true;
+        setReady(true);
+        signalOceanReady();
+      };
       const tick = async (now: number) => {
         if (disposed) return;
         raf = requestAnimationFrame((t) => {
@@ -130,12 +155,10 @@ export default function AureliaNativeCanvas({
         const elapsed = clock.getElapsedTime();
         try {
           await instance.update(delta, elapsed);
-          if (!warmed && !disposed) {
-            warmed = true;
-            // One painted frame before fade-in so the canvas isn't empty
-            requestAnimationFrame(() => {
-              if (!disposed) setReady(true);
-            });
+          // Warm the full flock off-screen, then open the one-pager
+          if (!signaled && warmLeft > 0) {
+            warmLeft -= 1;
+            if (warmLeft <= 0) markReady();
           }
         } catch (err) {
           console.warn("Aurelia frame failed:", err);
