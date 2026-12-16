@@ -241,6 +241,24 @@
     isolation: isolate;
   }
 
+  /* Progressive medusa reveal — ocean base shows first, canvas fades in when ready */
+  .aurelia-stage {
+    opacity: 0;
+    transition: opacity 0.9s ease-out;
+    will-change: opacity;
+  }
+
+  .aurelia-stage--ready {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurelia-stage {
+      opacity: 1;
+      transition: none;
+    }
+  }
+
   .lang-flip-content {
     perspective: 1600px;
     perspective-origin: 50% 38%;

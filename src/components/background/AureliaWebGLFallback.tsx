@@ -7,6 +7,7 @@ import AureliaWorld from "./AureliaWorld";
 
 export default function AureliaWebGLFallback() {
   const [on, setOn] = useState(true);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const sync = () => setOn(!document.hidden);
@@ -16,7 +17,9 @@ export default function AureliaWebGLFallback() {
   }, []);
 
   return (
-    <div className="absolute inset-0">
+    <div
+      className={`aurelia-stage absolute inset-0${ready ? " aurelia-stage--ready" : ""}`}
+    >
       <Canvas
         frameloop={on ? "always" : "never"}
         dpr={[1, 1]}
@@ -32,6 +35,7 @@ export default function AureliaWebGLFallback() {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.12;
           gl.outputColorSpace = THREE.SRGBColorSpace;
+          requestAnimationFrame(() => setReady(true));
         }}
       >
         <Suspense fallback={null}>

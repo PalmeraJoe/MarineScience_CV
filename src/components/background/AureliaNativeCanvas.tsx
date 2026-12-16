@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Native holtsetio/aurelia engine (MIT) — WebGPU + Verlet compute.
  * Calls onUnavailable so the parent can switch to the WebGL flock.
+ * Fades in once the first frames are ready (ocean base stays visible underneath).
  */
 export default function AureliaNativeCanvas({
   onUnavailable,
@@ -12,6 +13,7 @@ export default function AureliaNativeCanvas({
   onUnavailable?: () => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -112,6 +114,7 @@ export default function AureliaNativeCanvas({
       instance.resize?.(host.clientWidth, host.clientHeight);
 
       const clock = new THREE.Clock();
+      let warmed = false;
       const tick = async (now: number) => {
         if (disposed) return;
         raf = requestAnimationFrame((t) => {
@@ -127,6 +130,13 @@ export default function AureliaNativeCanvas({
         const elapsed = clock.getElapsedTime();
         try {
           await instance.update(delta, elapsed);
+          if (!warmed && !disposed) {
+            warmed = true;
+            // One painted frame before fade-in so the canvas isn't empty
+            requestAnimationFrame(() => {
+              if (!disposed) setReady(true);
+            });
+          }
         } catch (err) {
           console.warn("Aurelia frame failed:", err);
         }
@@ -171,5 +181,10 @@ export default function AureliaNativeCanvas({
     };
   }, [onUnavailable]);
 
-  return <div ref={hostRef} className="absolute inset-0" />;
+  return (
+    <div
+      ref={hostRef}
+      className={`aurelia-stage absolute inset-0${ready ? " aurelia-stage--ready" : ""}`}
+    />
+  );
 }
