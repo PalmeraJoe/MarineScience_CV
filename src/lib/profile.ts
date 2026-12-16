@@ -24,7 +24,7 @@ export const PROFILE = {
    * served as media, so production uses the GitHub LFS media CDN URL.
    */
   diveVideoUrl: process.env.NEXT_PUBLIC_BASE_PATH
-    ? "https://media.githubusercontent.com/media/PalmeraJoe/MarineScience_CV/main/public/videos/dive-spain.mp4"
+    ? "https://media.githubusercontent.com/media/PalmeraJoe/MarineScience_CV/main/public/videos/dive-spain.mp4?v=34392"
     : "/videos/dive-spain.mp4",
   socials: {
     linkedin: {
