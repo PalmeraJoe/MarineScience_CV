@@ -18,7 +18,7 @@ const ebGaramond = EB_Garamond({
 export const metadata: Metadata = {
   title: "Raúl Acuña Ruiz | Marine biologist · Reef data & field",
   description:
-    "PADI Rescue Diver · coral bleaching TFM · ODP · IMR Dauin (May) · Lonja San Juan · TFM utility demo. Portfolio aimed at reef restoration and guest education.",
+    "PADI Rescue Diver · coral bleaching TFM · ODP · IMR Dauin (May) · San Juan port fish market · TFM utility demo. Portfolio aimed at reef restoration and guest education.",
   keywords: [
     "marine biologist",
     "coral bleaching",

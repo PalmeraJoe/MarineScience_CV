@@ -12,7 +12,7 @@ export const TRAJECTORY_DATA: TimelineEntry[] = [
   {
     id: "lonja",
     title: "Marine biologist & technical assistant",
-    institution: "Lonja de San Juan · Redondela",
+    institution: "San Juan port fish market · Redondela",
     period: "Current",
     highlight:
       "Day-to-day fisheries operations: biological support, technical assistance and contact with the sector — pace, responsibility and applied marine science.",

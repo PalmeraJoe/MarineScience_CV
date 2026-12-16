@@ -20,11 +20,13 @@ function TimelineCard({
   entry,
   title,
   period,
+  institution,
   highlight,
 }: {
   entry: TimelineEntry;
   title: string;
   period?: string;
+  institution?: string;
   highlight?: string;
 }) {
   const Icon = ICON_MAP[entry.icon];
@@ -45,7 +47,7 @@ function TimelineCard({
         {title}
       </h3>
       <p className="mt-1 min-h-[2.5rem] text-sm font-medium leading-snug text-ocean-400">
-        {entry.institution}
+        {institution ?? entry.institution}
       </p>
       {highlight && (
         <p className="mt-3 text-sm leading-relaxed text-slate-400">{highlight}</p>
@@ -90,6 +92,9 @@ export default function TrajectorySection() {
               entry={entry}
               title={copy?.title ?? entry.title}
               period={copy?.period ?? entry.period}
+              institution={
+                (copy as { institution?: string } | undefined)?.institution
+              }
               highlight={copy?.highlight ?? entry.highlight}
             />
           );

@@ -67,7 +67,7 @@ export const SKILL_PILLARS = [
     title: "People & operations",
     items: [
       "Guest-ready English + Spanish",
-      "Marine biologist & technical assistant — Lonja San Juan (Redondela)",
+      "Marine biologist & technical assistant — San Juan port fish market (Redondela)",
       "Reports, talks and visual storytelling for non-specialists",
     ],
   },

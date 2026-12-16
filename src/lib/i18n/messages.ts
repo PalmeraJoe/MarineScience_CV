@@ -12,7 +12,7 @@ const en = {
     hookTitle: "From bleaching data to living reefs",
     role: "Marine biologist · Reef data & field science",
     summary:
-      "I move between lab, lonja and open water: marine sciences at UVigo, fisheries management at ULPGC, a freshly finished Data Science MSc, and coral-bleaching work grounded in Ocean Data Platform + QGIS. As a PADI Rescue Diver I am comfortable with guests in the sea. In May I join IMR Dauin as Divemaster and coral research assistant — building toward restoration, field monitoring and clear ocean storytelling.",
+      "I move between lab, port fish market and open water: marine sciences at UVigo, fisheries management at ULPGC, a freshly finished Data Science MSc, and coral-bleaching work grounded in Ocean Data Platform + QGIS. As a PADI Rescue Diver I am comfortable with guests in the sea. In May I join IMR Dauin as Divemaster and coral research assistant — building toward restoration, field monitoring and clear ocean storytelling.",
     badges: [
       "PADI Rescue Diver",
       "MSc Data Science · completed",
@@ -26,11 +26,12 @@ const en = {
     label: "Path",
     title: "Education & experience",
     subtitle:
-      "Lonja (current), ODP Academy + QGIS, IEO-CSIC, completed Data Science MSc, and PADI Rescue Diver.",
+      "Port fish market (current), ODP Academy + QGIS, IEO-CSIC, completed Data Science MSc, and PADI Rescue Diver.",
     items: {
       lonja: {
         title: "Marine biologist & technical assistant",
         period: "Current",
+        institution: "San Juan port fish market · Redondela",
         highlight:
           "Day-to-day fisheries operations: biological support, technical assistance and contact with the sector — pace, responsibility and applied marine science.",
       },
@@ -98,7 +99,7 @@ const en = {
         title: "People & operations",
         items: [
           "Guest-ready English + Spanish",
-          "Marine biologist & technical assistant — Lonja San Juan (Redondela)",
+          "Marine biologist & technical assistant — San Juan port fish market (Redondela)",
           "Reports, talks and visual storytelling for non-specialists",
         ],
       },
@@ -255,6 +256,7 @@ const es = {
       lonja: {
         title: "Biólogo marino y asistente técnico",
         period: "Actualidad",
+        institution: "Lonja de San Juan · Redondela",
         highlight:
           "Operativa diaria en lonja: apoyo biológico, asistencia técnica y contacto con el sector — ritmo, responsabilidad y ciencia marina aplicada.",
       },
