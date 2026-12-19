@@ -1,9 +1,12 @@
 import fs from "fs";
 import path from "path";
+import staticChartData from "@/data/tfm-temporal-chart.json";
 import { parseRawCaballaByYear } from "./parseRawCaballa";
 import { parseMedianasToTFMPoints } from "./parseMedianas";
 import type { TFMDataPoint } from "./types";
 import { TFM_DATA_SOURCE } from "./types";
+
+const STATIC_CHART_DATA = staticChartData as TFMDataPoint[];
 
 function tfmPath(...segments: string[]): string {
   return path.join(process.cwd(), "TFM", "datos_Raul", "Finales", ...segments);
@@ -72,8 +75,10 @@ function writeDiskCache(data: TFMDataPoint[], sourceTime: number) {
 function parseFromCsv(): TFMDataPoint[] {
   const medianasPath = tfmPath("medianas_por_año.csv");
   if (!fs.existsSync(medianasPath)) {
-    console.warn(`[TFM] CSV not found: ${medianasPath}`);
-    return [];
+    console.warn(
+      `[TFM] CSV not found: ${medianasPath}; using bundled static chart data`
+    );
+    return STATIC_CHART_DATA;
   }
 
   const csvContent = fs.readFileSync(medianasPath, "utf-8");
