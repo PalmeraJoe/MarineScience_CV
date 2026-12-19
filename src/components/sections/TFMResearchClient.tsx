@@ -42,7 +42,7 @@ export default function TFMResearchClient({
 
       {data.length === 0 ? (
         <div className="chart-container-immersive flex items-center justify-center text-slate-500">
-          No data found in TFM/datos_Raul/Finales/medianas_por_año.csv
+          No temporal chart data is available.
         </div>
       ) : (
         <ChartViewport immersive>

@@ -1,0 +1,1038 @@
+[
+  {
+    "sst": 15.25,
+    "parentalAttribute": 1.08,
+    "density": 326.8,
+    "year": 1992,
+    "medLength": 35.0,
+    "medWeight": 326.8,
+    "medKn": 1.08,
+    "medAge": 4.0,
+    "sampleCount": 170,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 3.0,
+        "q3": 5.5,
+        "max": 13
+      },
+      "talla": {
+        "min": 30.0,
+        "q1": 33.2,
+        "q3": 37.0,
+        "max": 42.0
+      },
+      "peso": {
+        "min": 186.0,
+        "q1": 278.5,
+        "q3": 366.2,
+        "max": 511.6
+      },
+      "kn": {
+        "min": 0.68,
+        "q1": 1.03,
+        "q3": 1.12,
+        "max": 1.29
+      }
+    }
+  },
+  {
+    "sst": 15.95,
+    "parentalAttribute": 1.06,
+    "density": 351.2,
+    "year": 1997,
+    "medLength": 36.0,
+    "medWeight": 351.2,
+    "medKn": 1.06,
+    "medAge": 5.0,
+    "sampleCount": 400,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 7.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 28.0,
+        "q1": 32.1,
+        "q3": 39.2,
+        "max": 45.0
+      },
+      "peso": {
+        "min": 145.6,
+        "q1": 295.0,
+        "q3": 430.0,
+        "max": 696.0
+      },
+      "kn": {
+        "min": 0.87,
+        "q1": 1.01,
+        "q3": 1.11,
+        "max": 1.33
+      }
+    }
+  },
+  {
+    "sst": 15.8,
+    "parentalAttribute": 1.04,
+    "density": 331.6,
+    "year": 1998,
+    "medLength": 36.0,
+    "medWeight": 331.6,
+    "medKn": 1.04,
+    "medAge": 5.0,
+    "sampleCount": 550,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 3.0,
+        "q3": 7.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 23.0,
+        "q1": 32.1,
+        "q3": 39.2,
+        "max": 44.0
+      },
+      "peso": {
+        "min": 87.8,
+        "q1": 249.3,
+        "q3": 415.5,
+        "max": 663.5
+      },
+      "kn": {
+        "min": 0.34,
+        "q1": 0.99,
+        "q3": 1.09,
+        "max": 1.41
+      }
+    }
+  },
+  {
+    "sst": 15.05,
+    "parentalAttribute": 1.03,
+    "density": 328.0,
+    "year": 1999,
+    "medLength": 36.2,
+    "medWeight": 328.0,
+    "medKn": 1.03,
+    "medAge": 4.0,
+    "sampleCount": 921,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 3.0,
+        "q3": 7.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 23.5,
+        "q1": 32.2,
+        "q3": 39.2,
+        "max": 44.2
+      },
+      "peso": {
+        "min": 92.0,
+        "q1": 240.0,
+        "q3": 410.0,
+        "max": 650.0
+      },
+      "kn": {
+        "min": 0.5,
+        "q1": 0.98,
+        "q3": 1.08,
+        "max": 1.45
+      }
+    }
+  },
+  {
+    "sst": 15.06,
+    "parentalAttribute": 1.0,
+    "density": 374.8,
+    "year": 2000,
+    "medLength": 37.7,
+    "medWeight": 374.8,
+    "medKn": 1.0,
+    "medAge": 5.0,
+    "sampleCount": 592,
+    "ranges": {
+      "edad": {
+        "min": 1,
+        "q1": 4.0,
+        "q3": 7.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 23.3,
+        "q1": 35.5,
+        "q3": 39.4,
+        "max": 44.0
+      },
+      "peso": {
+        "min": 91.8,
+        "q1": 298.6,
+        "q3": 424.7,
+        "max": 660.5
+      },
+      "kn": {
+        "min": 0.44,
+        "q1": 0.96,
+        "q3": 1.05,
+        "max": 1.52
+      }
+    }
+  },
+  {
+    "sst": 15.51,
+    "parentalAttribute": 1.04,
+    "density": 387.1,
+    "year": 2001,
+    "medLength": 37.7,
+    "medWeight": 387.1,
+    "medKn": 1.04,
+    "medAge": 5.0,
+    "sampleCount": 1102,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 7.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 27.5,
+        "q1": 33.7,
+        "q3": 38.3,
+        "max": 44.8
+      },
+      "peso": {
+        "min": 149.8,
+        "q1": 313.2,
+        "q3": 453.9,
+        "max": 649.5
+      },
+      "kn": {
+        "min": 0.65,
+        "q1": 0.99,
+        "q3": 1.09,
+        "max": 1.67
+      }
+    }
+  },
+  {
+    "sst": 15.55,
+    "parentalAttribute": 0.97,
+    "density": 308.8,
+    "year": 2002,
+    "medLength": 35.7,
+    "medWeight": 308.8,
+    "medKn": 0.97,
+    "medAge": 5.0,
+    "sampleCount": 852,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 6.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 22.5,
+        "q1": 32.5,
+        "q3": 38.5,
+        "max": 44.2
+      },
+      "peso": {
+        "min": 74.6,
+        "q1": 247.5,
+        "q3": 379.0,
+        "max": 663.0
+      },
+      "kn": {
+        "min": 0.5,
+        "q1": 0.93,
+        "q3": 1.02,
+        "max": 3.05
+      }
+    }
+  },
+  {
+    "sst": 16.07,
+    "parentalAttribute": 0.99,
+    "density": 296.5,
+    "year": 2003,
+    "medLength": 34.9,
+    "medWeight": 296.5,
+    "medKn": 0.99,
+    "medAge": 5.0,
+    "sampleCount": 580,
+    "ranges": {
+      "edad": {
+        "min": 1,
+        "q1": 3.5,
+        "q3": 6.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 21.8,
+        "q1": 31.4,
+        "q3": 39.6,
+        "max": 43.4
+      },
+      "peso": {
+        "min": 71.6,
+        "q1": 220.1,
+        "q3": 340.0,
+        "max": 671.0
+      },
+      "kn": {
+        "min": 0.38,
+        "q1": 0.95,
+        "q3": 1.04,
+        "max": 1.3
+      }
+    }
+  },
+  {
+    "sst": 15.72,
+    "parentalAttribute": 1.02,
+    "density": 315.0,
+    "year": 2004,
+    "medLength": 35.4,
+    "medWeight": 315.0,
+    "medKn": 1.02,
+    "medAge": 4.0,
+    "sampleCount": 980,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 3.0,
+        "q3": 6.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 20.7,
+        "q1": 29.5,
+        "q3": 38.1,
+        "max": 46.6
+      },
+      "peso": {
+        "min": 96.0,
+        "q1": 221.9,
+        "q3": 420.0,
+        "max": 717.5
+      },
+      "kn": {
+        "min": 0.48,
+        "q1": 0.98,
+        "q3": 1.07,
+        "max": 3.75
+      }
+    }
+  },
+  {
+    "sst": 15.89,
+    "parentalAttribute": 1.03,
+    "density": 320.0,
+    "year": 2005,
+    "medLength": 35.3,
+    "medWeight": 320.0,
+    "medKn": 1.03,
+    "medAge": 4.0,
+    "sampleCount": 286,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 3.0,
+        "q3": 5.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 21.2,
+        "q1": 32.4,
+        "q3": 37.4,
+        "max": 44.5
+      },
+      "peso": {
+        "min": 68.0,
+        "q1": 250.0,
+        "q3": 380.0,
+        "max": 700.0
+      },
+      "kn": {
+        "min": 0.71,
+        "q1": 0.99,
+        "q3": 1.07,
+        "max": 1.33
+      }
+    }
+  },
+  {
+    "sst": 16.25,
+    "parentalAttribute": 0.99,
+    "density": 310.0,
+    "year": 2006,
+    "medLength": 35.6,
+    "medWeight": 310.0,
+    "medKn": 0.99,
+    "medAge": 4.0,
+    "sampleCount": 793,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 5.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 26.3,
+        "q1": 34.0,
+        "q3": 38.5,
+        "max": 43.2
+      },
+      "peso": {
+        "min": 140.8,
+        "q1": 227.4,
+        "q3": 364.4,
+        "max": 561.6
+      },
+      "kn": {
+        "min": 0.46,
+        "q1": 0.95,
+        "q3": 1.03,
+        "max": 2.6
+      }
+    }
+  },
+  {
+    "sst": 15.64,
+    "parentalAttribute": 0.97,
+    "density": 323.5,
+    "year": 2007,
+    "medLength": 36.2,
+    "medWeight": 323.5,
+    "medKn": 0.97,
+    "medAge": 5.0,
+    "sampleCount": 902,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 6.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 24.0,
+        "q1": 30.2,
+        "q3": 37.4,
+        "max": 44.0
+      },
+      "peso": {
+        "min": 94.8,
+        "q1": 258.4,
+        "q3": 395.4,
+        "max": 584.2
+      },
+      "kn": {
+        "min": 0.65,
+        "q1": 0.93,
+        "q3": 1.02,
+        "max": 2.77
+      }
+    }
+  },
+  {
+    "sst": 15.64,
+    "parentalAttribute": 0.97,
+    "density": 282.3,
+    "year": 2008,
+    "medLength": 34.8,
+    "medWeight": 282.3,
+    "medKn": 0.97,
+    "medAge": 5.0,
+    "sampleCount": 875,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 3.0,
+        "q3": 6.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 23.1,
+        "q1": 33.1,
+        "q3": 39.1,
+        "max": 44.0
+      },
+      "peso": {
+        "min": 83.7,
+        "q1": 178.1,
+        "q3": 360.7,
+        "max": 585.6
+      },
+      "kn": {
+        "min": 0.48,
+        "q1": 0.93,
+        "q3": 1.02,
+        "max": 2.75
+      }
+    }
+  },
+  {
+    "sst": 15.77,
+    "parentalAttribute": 1.04,
+    "density": 357.0,
+    "year": 2009,
+    "medLength": 36.5,
+    "medWeight": 357.0,
+    "medKn": 1.04,
+    "medAge": 6.0,
+    "sampleCount": 908,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 7.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 25.9,
+        "q1": 34.6,
+        "q3": 38.0,
+        "max": 44.4
+      },
+      "peso": {
+        "min": 139.0,
+        "q1": 260.3,
+        "q3": 439.3,
+        "max": 685.5
+      },
+      "kn": {
+        "min": 0.41,
+        "q1": 1.0,
+        "q3": 1.09,
+        "max": 3.13
+      }
+    }
+  },
+  {
+    "sst": 15.83,
+    "parentalAttribute": 0.99,
+    "density": 280.0,
+    "year": 2010,
+    "medLength": 34.4,
+    "medWeight": 280.0,
+    "medKn": 0.99,
+    "medAge": 6.0,
+    "sampleCount": 1236,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 4.0,
+        "q3": 7.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 23.0,
+        "q1": 33.0,
+        "q3": 36.8,
+        "max": 42.8
+      },
+      "peso": {
+        "min": 97.3,
+        "q1": 236.5,
+        "q3": 340.0,
+        "max": 535.0
+      },
+      "kn": {
+        "min": 0.41,
+        "q1": 0.95,
+        "q3": 1.03,
+        "max": 3.21
+      }
+    }
+  },
+  {
+    "sst": 16.14,
+    "parentalAttribute": 1.02,
+    "density": 337.6,
+    "year": 2011,
+    "medLength": 36.2,
+    "medWeight": 337.6,
+    "medKn": 1.02,
+    "medAge": 6.0,
+    "sampleCount": 696,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 5.0,
+        "q3": 7.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 28.2,
+        "q1": 34.7,
+        "q3": 39.2,
+        "max": 44.3
+      },
+      "peso": {
+        "min": 148.2,
+        "q1": 295.0,
+        "q3": 426.5,
+        "max": 624.5
+      },
+      "kn": {
+        "min": 0.59,
+        "q1": 0.98,
+        "q3": 1.07,
+        "max": 1.65
+      }
+    }
+  },
+  {
+    "sst": 15.83,
+    "parentalAttribute": 1.03,
+    "density": 369.0,
+    "year": 2012,
+    "medLength": 37.1,
+    "medWeight": 369.0,
+    "medKn": 1.03,
+    "medAge": 7.0,
+    "sampleCount": 655,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 6.0,
+        "q3": 8.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 21.6,
+        "q1": 35.9,
+        "q3": 38.8,
+        "max": 46.7
+      },
+      "peso": {
+        "min": 71.2,
+        "q1": 322.4,
+        "q3": 426.5,
+        "max": 672.5
+      },
+      "kn": {
+        "min": 0.46,
+        "q1": 0.99,
+        "q3": 1.08,
+        "max": 2.77
+      }
+    }
+  },
+  {
+    "sst": 15.71,
+    "parentalAttribute": 0.96,
+    "density": 307.6,
+    "year": 2013,
+    "medLength": 36.0,
+    "medWeight": 307.6,
+    "medKn": 0.96,
+    "medAge": 6.0,
+    "sampleCount": 993,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 5.0,
+        "q3": 7.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 30.7,
+        "q1": 34.8,
+        "q3": 37.0,
+        "max": 41.8
+      },
+      "peso": {
+        "min": 197.2,
+        "q1": 285.8,
+        "q3": 337.0,
+        "max": 432.4
+      },
+      "kn": {
+        "min": 0.77,
+        "q1": 0.93,
+        "q3": 1.0,
+        "max": 1.59
+      }
+    }
+  },
+  {
+    "sst": 16.27,
+    "parentalAttribute": 0.94,
+    "density": 299.4,
+    "year": 2014,
+    "medLength": 35.8,
+    "medWeight": 299.4,
+    "medKn": 0.94,
+    "medAge": 6.0,
+    "sampleCount": 993,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 5.0,
+        "q3": 7.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 28.5,
+        "q1": 34.0,
+        "q3": 37.0,
+        "max": 41.0
+      },
+      "peso": {
+        "min": 136.8,
+        "q1": 254.8,
+        "q3": 335.2,
+        "max": 458.6
+      },
+      "kn": {
+        "min": 0.66,
+        "q1": 0.91,
+        "q3": 0.98,
+        "max": 1.86
+      }
+    }
+  },
+  {
+    "sst": 15.99,
+    "parentalAttribute": 0.95,
+    "density": 328.8,
+    "year": 2015,
+    "medLength": 36.8,
+    "medWeight": 328.8,
+    "medKn": 0.95,
+    "medAge": 6.0,
+    "sampleCount": 1254,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 5.0,
+        "q3": 7.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 29.3,
+        "q1": 35.0,
+        "q3": 38.0,
+        "max": 42.5
+      },
+      "peso": {
+        "min": 162.2,
+        "q1": 282.2,
+        "q3": 362.6,
+        "max": 482.4
+      },
+      "kn": {
+        "min": 0.64,
+        "q1": 0.92,
+        "q3": 0.99,
+        "max": 1.53
+      }
+    }
+  },
+  {
+    "sst": 16.22,
+    "parentalAttribute": 0.93,
+    "density": 329.8,
+    "year": 2016,
+    "medLength": 37.0,
+    "medWeight": 329.8,
+    "medKn": 0.93,
+    "medAge": 7.0,
+    "sampleCount": 1007,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 6.0,
+        "q3": 8.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 31.3,
+        "q1": 35.6,
+        "q3": 38.1,
+        "max": 42.2
+      },
+      "peso": {
+        "min": 195.6,
+        "q1": 298.6,
+        "q3": 368.0,
+        "max": 459.2
+      },
+      "kn": {
+        "min": 0.75,
+        "q1": 0.9,
+        "q3": 0.97,
+        "max": 1.24
+      }
+    }
+  },
+  {
+    "sst": 16.23,
+    "parentalAttribute": 0.97,
+    "density": 316.9,
+    "year": 2017,
+    "medLength": 36.2,
+    "medWeight": 316.9,
+    "medKn": 0.97,
+    "medAge": 6.0,
+    "sampleCount": 1050,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 5.0,
+        "q3": 7.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 31.0,
+        "q1": 35.1,
+        "q3": 37.6,
+        "max": 41.2
+      },
+      "peso": {
+        "min": 192.0,
+        "q1": 287.7,
+        "q3": 355.3,
+        "max": 459.2
+      },
+      "kn": {
+        "min": 0.82,
+        "q1": 0.94,
+        "q3": 1.01,
+        "max": 1.27
+      }
+    }
+  },
+  {
+    "sst": 16.0,
+    "parentalAttribute": 0.97,
+    "density": 330.0,
+    "year": 2018,
+    "medLength": 36.5,
+    "medWeight": 330.0,
+    "medKn": 0.97,
+    "medAge": 6.0,
+    "sampleCount": 525,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 5.0,
+        "q3": 7.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 31.0,
+        "q1": 35.5,
+        "q3": 37.6,
+        "max": 41.0
+      },
+      "peso": {
+        "min": 225.2,
+        "q1": 300.5,
+        "q3": 360.7,
+        "max": 450.0
+      },
+      "kn": {
+        "min": 0.8,
+        "q1": 0.94,
+        "q3": 1.01,
+        "max": 1.28
+      }
+    }
+  },
+  {
+    "sst": 15.93,
+    "parentalAttribute": 0.97,
+    "density": 324.4,
+    "year": 2019,
+    "medLength": 36.4,
+    "medWeight": 324.4,
+    "medKn": 0.97,
+    "medAge": 7.0,
+    "sampleCount": 1723,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 6.0,
+        "q3": 8.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 33.0,
+        "q1": 36.2,
+        "q3": 38.1,
+        "max": 40.5
+      },
+      "peso": {
+        "min": 230.1,
+        "q1": 300.0,
+        "q3": 360.0,
+        "max": 443.8
+      },
+      "kn": {
+        "min": 0.82,
+        "q1": 0.94,
+        "q3": 1.01,
+        "max": 1.21
+      }
+    }
+  },
+  {
+    "sst": 16.04,
+    "parentalAttribute": 1.0,
+    "density": 354.0,
+    "year": 2021,
+    "medLength": 37.0,
+    "medWeight": 354.0,
+    "medKn": 1.0,
+    "medAge": 6.0,
+    "sampleCount": 784,
+    "ranges": {
+      "edad": {
+        "min": 1,
+        "q1": 3.0,
+        "q3": 9.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 32.9,
+        "q1": 32.9,
+        "q3": 38.7,
+        "max": 41.0
+      },
+      "peso": {
+        "min": 78.5,
+        "q1": 240.2,
+        "q3": 413.7,
+        "max": 493.4
+      },
+      "kn": {
+        "min": 0.81,
+        "q1": 0.96,
+        "q3": 1.05,
+        "max": 1.48
+      }
+    }
+  },
+  {
+    "sst": 16.4,
+    "parentalAttribute": 0.98,
+    "density": 381.8,
+    "year": 2022,
+    "medLength": 38.3,
+    "medWeight": 381.8,
+    "medKn": 0.98,
+    "medAge": 7.0,
+    "sampleCount": 462,
+    "ranges": {
+      "edad": {
+        "min": 3,
+        "q1": 6.0,
+        "q3": 9.0,
+        "max": 12
+      },
+      "talla": {
+        "min": 32.4,
+        "q1": 37.3,
+        "q3": 39.4,
+        "max": 42.5
+      },
+      "peso": {
+        "min": 244.1,
+        "q1": 344.3,
+        "q3": 421.0,
+        "max": 533.0
+      },
+      "kn": {
+        "min": 0.82,
+        "q1": 0.95,
+        "q3": 1.02,
+        "max": 1.28
+      }
+    }
+  },
+  {
+    "sst": 17.11,
+    "parentalAttribute": 1.05,
+    "density": 393.0,
+    "year": 2023,
+    "medLength": 37.9,
+    "medWeight": 393.0,
+    "medKn": 1.05,
+    "medAge": 8.0,
+    "sampleCount": 231,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 6.0,
+        "q3": 9.0,
+        "max": 13
+      },
+      "talla": {
+        "min": 26.2,
+        "q1": 36.3,
+        "q3": 39.1,
+        "max": 42.0
+      },
+      "peso": {
+        "min": 124.1,
+        "q1": 344.3,
+        "q3": 433.8,
+        "max": 547.0
+      },
+      "kn": {
+        "min": 0.88,
+        "q1": 1.01,
+        "q3": 1.09,
+        "max": 1.26
+      }
+    }
+  },
+  {
+    "sst": 16.5,
+    "parentalAttribute": 0.99,
+    "density": 406.4,
+    "year": 2024,
+    "medLength": 38.9,
+    "medWeight": 406.4,
+    "medKn": 0.99,
+    "medAge": 8.0,
+    "sampleCount": 293,
+    "ranges": {
+      "edad": {
+        "min": 2,
+        "q1": 6.0,
+        "q3": 10.0,
+        "max": 14
+      },
+      "talla": {
+        "min": 32.0,
+        "q1": 37.4,
+        "q3": 39.9,
+        "max": 43.6
+      },
+      "peso": {
+        "min": 230.2,
+        "q1": 360.7,
+        "q3": 446.6,
+        "max": 560.4
+      },
+      "kn": {
+        "min": 0.81,
+        "q1": 0.96,
+        "q3": 1.03,
+        "max": 1.16
+      }
+    }
+  }
+]
