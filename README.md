@@ -19,6 +19,16 @@ npm install
 npm run dev
 ```
 
+## GitHub Pages
+
+The live site is a static export under `/MarineScience_CV`. API routes are not available on Pages, so the temporal mackerel chart reads bundled JSON from `src/data/tfm-temporal-chart.json`.
+
+```bash
+npm run build:pages
+```
+
+Serve the `out/` directory so `/MarineScience_CV/` maps to the export root.
+
 ## Documents
 
 | File | Path on the live site |
