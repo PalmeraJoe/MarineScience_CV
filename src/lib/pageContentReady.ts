@@ -22,7 +22,6 @@ function waitForLoadedSections(timeoutMs: number) {
 }
 
 export function loadPageContent() {
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const chunks = Promise.all([
     import("@/components/sections/TrajectorySection"),
     import("@/components/sections/TFMFindingsSection"),
@@ -30,10 +29,7 @@ export function loadPageContent() {
     import("@/components/charts/TFMTemporalCharts3D"),
   ]).catch(() => undefined);
 
-  const data = fetch(`${base}/api/tfm-data`, { cache: "no-store" }).catch(
-    () => undefined
-  );
   const fonts = document.fonts?.ready ?? Promise.resolve();
 
-  return Promise.all([chunks, data, fonts]).then(() => waitForLoadedSections(12000));
+  return Promise.all([chunks, fonts]).then(() => waitForLoadedSections(12000));
 }
