@@ -79,9 +79,86 @@ export default function AureliaWorld({
       <color attach="background" args={["#000000"]} />
       <fog attach="fog" args={["#02060e", 12, 38]} />
       <WaterVolume />
+      <BootHiddenFlock count={count} />
+    </>
+  );
+}
+
+const MEDUSA_STAGGER_MS = 1400;
+const MEDUSA_RISE_MS = 14000;
+const ENTER_FROM_Y = -15.2;
+
+function smootherstep(t: number) {
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+function BootHiddenFlock({ count }: { count: number }) {
+  const group = useRef<THREE.Group>(null);
+  const revealAt = useRef(0);
+  const rises = useRef<{ t0: number; start: number }[]>([]);
+
+  useFrame(() => {
+    const node = group.current;
+    if (!node) return;
+    const html = document.documentElement;
+    const booting =
+      html.classList.contains("ocean-booting") ||
+      Boolean(document.querySelector(".ocean-boot"));
+    const reveal = html.classList.contains("ocean-medusas-in");
+    const now = performance.now();
+
+    const applyRise = (child: THREE.Object3D, index: number) => {
+      let rise = rises.current[index];
+      if (!rise) {
+        rise = {
+          t0: now,
+          start: Math.min(0, ENTER_FROM_Y - child.position.y),
+        };
+        rises.current[index] = rise;
+      }
+      const t = Math.min(1, (now - rise.t0) / MEDUSA_RISE_MS);
+      child.position.y += rise.start * (1 - smootherstep(t));
+    };
+
+    if (!booting) {
+      revealAt.current = 0;
+      node.visible = true;
+      node.children.forEach((child, index) => {
+        child.visible = true;
+        if (rises.current[index]) applyRise(child, index);
+      });
+      return;
+    }
+
+    if (!reveal) {
+      revealAt.current = 0;
+      rises.current = [];
+      node.visible = false;
+      return;
+    }
+
+    if (!revealAt.current) revealAt.current = now;
+    const elapsed = now - revealAt.current;
+    const rankOf = FLOCK.slice(0, count)
+      .map((jelly, index) => ({ index, y: jelly.origin[1] }))
+      .sort((a, b) => b.y - a.y || a.index - b.index)
+      .reduce<number[]>((ranks, item, rank) => {
+        ranks[item.index] = rank;
+        return ranks;
+      }, []);
+    node.visible = true;
+    node.children.forEach((child, index) => {
+      const due = elapsed >= (rankOf[index] ?? index) * MEDUSA_STAGGER_MS;
+      child.visible = due;
+      if (due) applyRise(child, index);
+    });
+  }, 1);
+
+  return (
+    <group ref={group}>
       {FLOCK.slice(0, count).map((j, i) => (
         <Jellyfish key={i} {...j} />
       ))}
-    </>
+    </group>
   );
 }

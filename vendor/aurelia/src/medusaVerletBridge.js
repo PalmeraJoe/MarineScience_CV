@@ -83,6 +83,8 @@ export class MedusaVerletBridge {
     this.medusaPhaseData = uniformArray(new Array(this.medusaCount).fill(0));
     this.uniforms.vertexStart = uniform(0, "uint");
     this.uniforms.vertexCount = uniform(this.vertexCount, "uint");
+    this.uniforms.shiftY = uniform(0);
+    this.uniforms.shiftMedusa = uniform(0, "uint");
     this.medusae.forEach((medusa, index) => {
       const matrix = medusa.transformationObject.matrix;
       this.medusaTransformData.array[index].copy(matrix);
@@ -115,9 +117,25 @@ export class MedusaVerletBridge {
         this.physics.positionData.element(vertexId).xyz.assign(result);
       });
     })().compute(this.vertexCount);
+    this.shiftKernel = Fn(() => {
+      const vertexId = this.idData.element(instanceIndex).x;
+      const medusaId = this.idData.element(instanceIndex).y;
+      If(medusaId.equal(this.uniforms.shiftMedusa), () => {
+        this.physics.positionData.element(vertexId).y.addAssign(this.uniforms.shiftY);
+      });
+    })().compute(this.vertexCount);
     await this.updateAll();
 
     this.isBaked = true;
+  }
+
+  async shiftMedusaY(medusaId, dy) {
+    if (!dy) return;
+    this.uniforms.shiftY.value = dy;
+    this.uniforms.shiftMedusa.value = medusaId;
+    this.shiftKernel.count = this.vertexCount;
+    this.shiftKernel.updateDispatchCount();
+    await this.physics.renderer.computeAsync(this.shiftKernel);
   }
 
   async _updatePositions(start, count) {
@@ -151,6 +169,11 @@ export class MedusaVerletBridge {
       if (medusa.needsPositionUpdate) {
         await this.updateMedusaById(i);
         medusa.needsPositionUpdate = false;
+        medusa.entranceDeltaY = 0;
+      } else if (medusa.entranceDeltaY) {
+        // Carry free vertices with the slow rise so arms stay attached and calm.
+        await this.shiftMedusaY(i, medusa.entranceDeltaY);
+        medusa.entranceDeltaY = 0;
       }
     }
 

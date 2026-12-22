@@ -239,6 +239,7 @@
     transform: none !important;
     filter: none !important;
     isolation: isolate;
+    transition: opacity 0.82s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   /* Medusas stay hidden until the flock is fully warm; then reveal with the page */
@@ -252,21 +253,33 @@
     opacity: 1;
   }
 
-  /* During boot: ocean base only — flock already simulating underneath at opacity 0 */
+  /* During boot the live ocean stays visible; medusas appear once the flock is warm */
   html.ocean-booting .aurelia-stage,
   html.ocean-booting .aurelia-stage--ready {
-    opacity: 0 !important;
+    opacity: 1 !important;
     transition: none !important;
   }
 
-  html.ocean-booting .aquarium-sphere {
+  html.ocean-booting .aquarium-sphere,
+  body:has(.ocean-boot) .aquarium-sphere {
     opacity: 0;
     pointer-events: none;
+    clip-path: inset(0 0 100% 0);
   }
 
   .aquarium-sphere {
-    /* Smooth page entrance after side lights go out */
     transition: opacity 0.82s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Medusas settled and page loaded: uncover the content without a sudden pop */
+  html.ocean-page-in .aquarium-sphere,
+  body:has(.ocean-boot--leave) .aquarium-sphere {
+    opacity: 1;
+    pointer-events: auto;
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 2.2s cubic-bezier(0.45, 0.05, 0.25, 1),
+      opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -278,17 +291,21 @@
     html.ocean-booting .aquarium-sphere {
       opacity: 1;
       pointer-events: auto;
+      clip-path: none;
     }
   }
 
-  /* Ocean boot — veil lifts to the real ocean; particles fly full-viewport */
+  /* Boot shows the live ocean; medusas appear on screen before the page */
+  html.ocean-booting .ocean-bg {
+    opacity: 1;
+  }
+
+  /* Invisible boot hold — the loading view is the ocean and the rising medusas */
   .ocean-boot {
     position: fixed;
     inset: 0;
     z-index: 90;
-    display: grid;
-    place-items: center;
-    pointer-events: auto;
+    pointer-events: none;
     overflow: hidden;
   }
 
@@ -296,99 +313,30 @@
     pointer-events: none;
   }
 
-  /* All focos (top / sides / floor) dim together */
-  .ocean-boot--leave .ocean-boot-glow {
-    animation: none;
-    opacity: 0;
-    transition: opacity var(--boot-lights-ms, 780ms) cubic-bezier(0.4, 0, 0.2, 1);
+  .login-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
   }
 
-  /* Base lifts after lights are mostly out → ocean underneath */
-  .ocean-boot--leave .ocean-boot-base {
-    opacity: 0;
-    transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.35s;
+  .login-screen.is-immersive {
+    background: transparent;
   }
 
-  .ocean-boot-base {
+  .login-cinematic {
     position: absolute;
     inset: 0;
-    /* Neutral dark — focos live only in .ocean-boot-glow so they fade as one */
-    background: #000000;
-  }
-
-  .ocean-boot-glow {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    /* Roof + sides + floor — same fade on leave */
-    background:
-      radial-gradient(
-        ellipse 80% 55% at 50% -10%,
-        #1a66e6 0%,
-        #041028 38%,
-        transparent 72%
-      ),
-      radial-gradient(
-        ellipse 80% 55% at 50% 110%,
-        #1a66e6 0%,
-        #041028 38%,
-        transparent 72%
-      ),
-      radial-gradient(
-        ellipse 55% 80% at -10% 50%,
-        #1a66e6 0%,
-        #041028 38%,
-        transparent 72%
-      ),
-      radial-gradient(
-        ellipse 55% 80% at 110% 50%,
-        #1a66e6 0%,
-        #041028 38%,
-        transparent 72%
-      ),
-      radial-gradient(
-        ellipse 40% 70% at 0% 50%,
-        rgba(26, 102, 230, 0.28) 0%,
-        transparent 65%
-      ),
-      radial-gradient(
-        ellipse 40% 70% at 100% 50%,
-        rgba(26, 102, 230, 0.28) 0%,
-        transparent 65%
-      ),
-      radial-gradient(
-        ellipse 70% 40% at 50% 100%,
-        rgba(26, 102, 230, 0.3) 0%,
-        rgba(4, 16, 40, 0.18) 42%,
-        transparent 70%
-      );
-    animation: ocean-boot-breathe 3.6s ease-in-out infinite alternate;
-  }
-
-  .ocean-boot-particles {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
+    z-index: 2;
     width: 100%;
     height: 100%;
-    display: block;
-    pointer-events: none;
-  }
-
-  @keyframes ocean-boot-breathe {
-    from {
-      transform: scale(1);
-      opacity: 0.85;
-    }
-    to {
-      transform: scale(1.05);
-      opacity: 1;
-    }
+    pointer-events: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ocean-boot,
-    .ocean-boot-glow {
+    .ocean-boot {
       animation: none !important;
       transition: none !important;
     }
@@ -739,30 +687,13 @@
   .ocean-bg-base {
     background:
       radial-gradient(
-        ellipse 80% 55% at 50% -10%,
-        #1a66e6 0%,
-        #041028 38%,
-        #000000 72%
+        ellipse 120% 78% at 50% -8%,
+        #2b7ec8 0%,
+        #14609e 34%,
+        #0c4578 68%,
+        #08345c 100%
       ),
-      radial-gradient(
-        ellipse 80% 55% at 50% 110%,
-        #1a66e6 0%,
-        #041028 38%,
-        #000000 72%
-      ),
-      radial-gradient(
-        ellipse 55% 80% at -10% 50%,
-        #1a66e6 0%,
-        #041028 38%,
-        #000000 72%
-      ),
-      radial-gradient(
-        ellipse 55% 80% at 110% 50%,
-        #1a66e6 0%,
-        #041028 38%,
-        #000000 72%
-      ),
-      #000000;
+      #0a3d6e;
   }
 
   .ocean-bg-mesh {

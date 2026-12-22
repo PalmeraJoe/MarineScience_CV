@@ -7,6 +7,10 @@ export function isOceanReady() {
   return oceanReady;
 }
 
+export function resetOceanReady() {
+  oceanReady = false;
+}
+
 export function signalOceanReady() {
   if (typeof window === "undefined") return;
   oceanReady = true;

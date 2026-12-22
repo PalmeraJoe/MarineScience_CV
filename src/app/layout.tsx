@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Nunito_Sans } from "next/font/google";
+import { Bebas_Neue, EB_Garamond, Nunito_Sans } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import "./globals.css";
 
@@ -12,6 +12,13 @@ const nunito = Nunito_Sans({
 const ebGaramond = EB_Garamond({
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bebas",
   display: "swap",
 });
 
@@ -37,7 +44,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${nunito.variable} ${ebGaramond.variable} font-sans`}>
+      <body
+        className={`${nunito.variable} ${ebGaramond.variable} ${bebasNeue.variable} font-sans`}
+      >
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

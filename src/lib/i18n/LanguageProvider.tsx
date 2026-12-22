@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useHydrated } from "@/lib/useHydrated";
 import { messages, type Messages } from "./messages";
 import { DEFAULT_LOCALE, type Locale } from "./types";
 
@@ -75,8 +76,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
+  const hydrated = useHydrated();
   if (!ctx) {
     throw new Error("useLanguage must be used within LanguageProvider");
+  }
+  // Static HTML is always the default locale. Keep the first client render
+  // on that locale too, including sections that hydrate after the saved
+  // language has already been restored.
+  if (!hydrated) {
+    return {
+      ...ctx,
+      locale: DEFAULT_LOCALE,
+      t: messages[DEFAULT_LOCALE],
+    };
   }
   return ctx;
 }
